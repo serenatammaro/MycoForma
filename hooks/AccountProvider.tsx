@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import * as Crypto from 'expo-crypto';
 import type { Entitlement, PlanId, SubscriptionState, UserAccount } from '../types/account';
-import { APP_ENV } from '../services/appEnv';
+import { APP_ENV, STORE_BUILD } from '../services/appEnv';
 import { accountsEnabled, createLocalAuthProvider, type AuthProvider } from '../services/auth';
 import {
   createSimulatedSubscriptionProvider,
@@ -10,6 +10,7 @@ import {
 } from '../services/subscriptions';
 import { currentPlanId, entitlementsFor } from '../services/plans';
 import { deviceStorage } from '../services/storage';
+import { createHistoryStore } from '../services/historyStore';
 
 /**
  * Wire real providers here once chosen (see docs/ACCOUNTS_AND_SUBSCRIPTIONS.md).
@@ -32,6 +33,8 @@ interface AccountContextValue {
   signIn(email: string, password: string): Promise<void>;
   signUp(email: string, password: string, displayName: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Deletes the account, its history and its (simulated) subscription from this device. */
+  deleteAccount(): Promise<void>;
   purchase(plan: 'plus', period: 'monthly' | 'yearly'): Promise<void>;
   restorePurchases(): Promise<void>;
   cancelSubscription(): Promise<void>;
@@ -41,7 +44,7 @@ const AccountContext = createContext<AccountContextValue | null>(null);
 
 export function AccountProvider({ children }: { children: React.ReactNode }) {
   const canUseAccounts = accountsEnabled(APP_ENV, authProvider);
-  const canPurchase = canUseAccounts && purchasesEnabled(APP_ENV, subscriptionProvider);
+  const canPurchase = canUseAccounts && purchasesEnabled(APP_ENV, subscriptionProvider, STORE_BUILD);
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<UserAccount | null>(null);
   const [subscription, setSubscription] = useState<SubscriptionState | null>(null);
@@ -82,6 +85,14 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       },
       async signOut() {
         await authProvider.signOut();
+        setUser(null);
+        setSubscription(null);
+      },
+      async deleteAccount() {
+        if (!user) return;
+        await createHistoryStore(deviceStorage).clear(user.id);
+        await subscriptionProvider.cancel(user.id).catch(() => {});
+        await authProvider.deleteAccount();
         setUser(null);
         setSubscription(null);
       },

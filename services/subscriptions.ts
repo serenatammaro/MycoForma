@@ -22,9 +22,9 @@ export interface SubscriptionProvider {
   cancel(userId: string): Promise<void>;
 }
 
-export function purchasesEnabled(env: AppEnv, provider: SubscriptionProvider | null): boolean {
+export function purchasesEnabled(env: AppEnv, provider: SubscriptionProvider | null, storeBuild = false): boolean {
   if (!provider) return false;
-  if (env === 'production' && provider.name === 'local-simulated') return false;
+  if ((env === 'production' || storeBuild) && provider.name === 'local-simulated') return false;
   return true;
 }
 

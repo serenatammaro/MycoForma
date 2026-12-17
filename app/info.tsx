@@ -1,6 +1,7 @@
 import React from 'react';
 import Constants from 'expo-constants';
-import { Body, DisclaimerCard, Heading, Screen } from '../components/ui';
+import { router } from 'expo-router';
+import { AppButton, Body, DisclaimerCard, Heading, Screen } from '../components/ui';
 import { LanguageSwitch } from '../components/LanguageSwitch';
 import { useI18n } from '../hooks/useI18n';
 import { ALL_DATASETS, GLOSSARY } from '../services/datasets';
@@ -31,6 +32,7 @@ export default function Info() {
       <Body muted>{t.infoApp(Constants.expoConfig?.version ?? '', APP_ENV)}</Body>
       <Heading>{t.infoPrivacyTitle}</Heading>
       <Body muted>{t.infoPrivacy}</Body>
+      <AppButton variant="secondary" label={t.privacyPolicy} onPress={() => router.push('/privacy')} />
     </Screen>
   );
 }

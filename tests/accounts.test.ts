@@ -132,3 +132,24 @@ describe('history of finished sessions', () => {
     expect(await store.remove('u1', e2.id)).toHaveLength(1);
   });
 });
+
+describe('store builds and account deletion', () => {
+  const sha = async (s: string) => createHash('sha256').update(s).digest('hex');
+
+  it('deletes the signed-in account so it can no longer sign in', async () => {
+    const mem = memoryStorage();
+    const auth = createLocalAuthProvider(mem, sha);
+    await auth.signUp({ email: 'a@b.it', password: 'password1', displayName: 'A' });
+    await auth.deleteAccount();
+    expect(await auth.getCurrentUser()).toBeNull();
+    await expect(auth.signIn({ email: 'a@b.it', password: 'password1' })).rejects.toBeInstanceOf(AuthError);
+    // the email is free again
+    await expect(auth.signUp({ email: 'a@b.it', password: 'password1', displayName: 'A' })).resolves.toBeTruthy();
+  });
+
+  it('switches off simulated purchases in store builds, even in preview', () => {
+    const subs = createSimulatedSubscriptionProvider(memoryStorage());
+    expect(purchasesEnabled('preview', subs)).toBe(true);
+    expect(purchasesEnabled('preview', subs, true)).toBe(false);
+  });
+});

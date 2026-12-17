@@ -60,6 +60,10 @@ export const it = {
   account: 'Account',
   signIn: 'Accedi',
   signUp: 'Registrati',
+  deleteAccount: 'Elimina account',
+  deleteAccountConfirm:
+    "Vuoi eliminare l'account? Verranno cancellati anche lo storico dei riconoscimenti e il piano. L'operazione non si può annullare.",
+  deleteAccountYes: 'Sì, elimina account',
   signOut: 'Esci',
   email: 'Email',
   password: 'Password',
@@ -114,6 +118,7 @@ export const it = {
   infoApp: (version: string, env: string) => `App ${version} · ambiente ${env}. Funziona offline: i dati sono inclusi nell'app.`,
   infoTranslationNote: 'La traduzione inglese dei contenuti scientifici è una bozza da revisionare.',
   infoPrivacyTitle: 'Privacy',
+  privacyPolicy: 'Informativa sulla privacy',
   infoPrivacy:
     'Nessuna registrazione richiesta. Senza account, la sessione in corso è salvata solo su questo dispositivo. Nessuna posizione GPS, foto o dato viene inviato a server.',
 };

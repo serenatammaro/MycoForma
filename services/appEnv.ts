@@ -12,6 +12,13 @@ export function resolveAppEnv(raw: string | undefined, isDev: boolean): AppEnv {
 
 declare const __DEV__: boolean | undefined;
 
+/**
+ * True in builds meant for the app stores (TestFlight, Play testing tracks and
+ * public releases). There the simulated purchase flow is switched off, because
+ * the stores accept only their own payment systems.
+ */
+export const STORE_BUILD: boolean = process.env.EXPO_PUBLIC_STORE_BUILD === '1';
+
 export const APP_ENV: AppEnv = resolveAppEnv(
   process.env.EXPO_PUBLIC_APP_ENV,
   typeof __DEV__ !== 'undefined' ? !!__DEV__ : false,

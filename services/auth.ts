@@ -28,6 +28,8 @@ export interface AuthProvider {
   signUp(input: { email: string; password: string; displayName: string }): Promise<UserAccount>;
   signIn(input: { email: string; password: string }): Promise<UserAccount>;
   signOut(): Promise<void>;
+  /** Deletes the signed-in account and signs out. */
+  deleteAccount(): Promise<void>;
 }
 
 /** Accounts are offered only where a provider is allowed for the environment. */
@@ -102,6 +104,12 @@ export function createLocalAuthProvider(store: KeyValueStore, hash: Hasher): Aut
       return publicUser(u);
     },
     async signOut() {
+      await store.removeItem(CURRENT_KEY);
+    },
+    async deleteAccount() {
+      const id = await store.getItem(CURRENT_KEY);
+      if (!id) return;
+      await store.setItem(USERS_KEY, JSON.stringify((await users()).filter((u) => u.id !== id)));
       await store.removeItem(CURRENT_KEY);
     },
   };

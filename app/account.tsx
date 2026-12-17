@@ -35,6 +35,7 @@ export default function AccountScreen() {
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   if (!a.ready) return null;
 
@@ -59,6 +60,15 @@ export default function AccountScreen() {
         <AppButton label={t.history} onPress={() => router.push('/history')} />
         <AppButton variant="secondary" label={t.plans} onPress={() => router.push('/plans')} />
         <AppButton variant="ghost" label={t.signOut} onPress={a.signOut} />
+        {confirmDelete ? (
+          <Card tone="alt" style={{ gap: 8 }}>
+            <Body>{t.deleteAccountConfirm}</Body>
+            <AppButton label={t.deleteAccountYes} onPress={() => a.deleteAccount().then(() => setConfirmDelete(false))} />
+            <AppButton variant="ghost" label={t.cancel} onPress={() => setConfirmDelete(false)} />
+          </Card>
+        ) : (
+          <AppButton variant="ghost" label={t.deleteAccount} onPress={() => setConfirmDelete(true)} />
+        )}
         {a.isDevProvider ? <Body muted style={{ fontSize: 14 }}>{t.devAuthNotice}</Body> : null}
       </Screen>
     );

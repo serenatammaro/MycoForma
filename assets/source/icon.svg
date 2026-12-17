@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><rect width='1024' height='1024' fill='#2F4A34'/><g transform="translate(40.95999999999998 40.95999999999998) scale(0.92)"><!-- MycoForma mark: a cap seen from the side with its gills, and the stem. Drawn in a 1024 box. -->
+<g>
+  <path d="M452 560 C446 650 436 740 424 800 Q512 826 600 800 C588 740 578 650 572 560 Z" fill="#F3EBD8"/>
+  <path d="M212 548 C212 360 352 236 512 236 C672 236 812 360 812 548 Q512 516 212 548 Z" fill="#F3EBD8"/>
+  <path d="M232 556 Q512 524 792 556 Q700 616 512 620 Q324 616 232 556 Z" fill="#C9B68F"/>
+  <g stroke="#8C7650" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M300 566 L400 604"/><path d="M380 556 L450 612"/><path d="M462 550 L494 616"/>
+    <path d="M562 550 L530 616"/><path d="M644 556 L574 612"/><path d="M724 566 L624 604"/>
+  </g>
+</g></g></svg>

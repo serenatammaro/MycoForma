@@ -65,6 +65,10 @@ export const en: Strings = {
   account: 'Account',
   signIn: 'Sign in',
   signUp: 'Sign up',
+  deleteAccount: 'Delete account',
+  deleteAccountConfirm:
+    'Delete your account? Your identification history and plan will be deleted too. This cannot be undone.',
+  deleteAccountYes: 'Yes, delete account',
   signOut: 'Sign out',
   email: 'Email',
   password: 'Password',
@@ -117,6 +121,7 @@ export const en: Strings = {
   infoApp: (version: string, env: string) => `App ${version} · ${env} environment. Works offline: the data is included in the app.`,
   infoTranslationNote: 'The English translation of the scientific content is a draft to be reviewed.',
   infoPrivacyTitle: 'Privacy',
+  privacyPolicy: 'Privacy policy',
   infoPrivacy:
     'No sign-up required. Without an account, the current session is saved on this device only. No GPS location, photo or data is sent to any server.',
 };
