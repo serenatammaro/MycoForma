@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "id": "demo-sintetica",
+  "version": "0.1.0",
+  "title": {
+    "it": "Chiave dimostrativa (dati sintetici)",
+    "en": "Demo key (synthetic data)"
+  },
+  "description": {
+    "it": "Dati inventati per provare il funzionamento dell'app. I gruppi sono fittizi e non hanno alcun valore scientifico.",
+    "en": "Invented data to try the app. The groups are fictional and have no scientific value."
+  },
+  "status": "synthetic",
+  "root": "demo-q1",
+  "nodes": [
+    {
+      "kind": "question",
+      "id": "demo-q1",
+      "type": "binary",
+      "question": {
+        "it": "[Demo] Sotto il cappello sono visibili lamelle?",
+        "en": "[Demo] Are gills visible under the cap?"
+      },
+      "help": {
+        "it": "Domanda dimostrativa: serve solo a provare la navigazione.",
+        "en": "Demo question: it is only used to try the navigation."
+      },
+      "howToObserve": {
+        "it": "Capovolgi delicatamente il fungo e osserva la parte inferiore del cappello.",
+        "en": "Gently turn the mushroom over and look at the underside of the cap."
+      },
+      "glossary": [
+        "lamelle",
+        "imenoforo"
+      ],
+      "status": "synthetic",
+      "options": [
+        {
+          "id": "si",
+          "label": {
+            "it": "Sì",
+            "en": "Yes"
+          },
+          "characteristic": {
+            "it": "Lamelle presenti (demo)",
+            "en": "Gills present (demo)"
+          },
+          "next": "demo-q2"
+        },
+        {
+          "id": "no",
+          "label": {
+            "it": "No",
+            "en": "No"
+          },
+          "characteristic": {
+            "it": "Lamelle assenti (demo)",
+            "en": "Gills absent (demo)"
+          },
+          "next": "demo-q3"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "demo-q2",
+      "type": "multiple",
+      "question": {
+        "it": "[Demo] Di che colore è la sporata?",
+        "en": "[Demo] What colour is the spore print?"
+      },
+      "help": {
+        "it": "La sporata è il colore delle spore depositate, non il colore delle lamelle.",
+        "en": "The spore print is the colour of the deposited spores, not the colour of the gills."
+      },
+      "howToObserve": {
+        "it": "Appoggia il cappello, lamelle in basso, su un foglio metà bianco e metà nero per alcune ore, coperto.",
+        "en": "Place the cap, gills down, on a half-white, half-black sheet for a few hours, covered."
+      },
+      "glossary": [
+        "sporata"
+      ],
+      "status": "synthetic",
+      "options": [
+        {
+          "id": "chiara",
+          "label": {
+            "it": "Chiara",
+            "en": "Light"
+          },
+          "characteristic": {
+            "it": "Sporata chiara (demo)",
+            "en": "Light spore print (demo)"
+          },
+          "next": "demo-q4"
+        },
+        {
+          "id": "rosata",
+          "label": {
+            "it": "Rosata",
+            "en": "Pinkish"
+          },
+          "characteristic": {
+            "it": "Sporata rosata (demo)",
+            "en": "Pinkish spore print (demo)"
+          },
+          "next": "demo-q4"
+        },
+        {
+          "id": "scura",
+          "label": {
+            "it": "Scura",
+            "en": "Dark"
+          },
+          "characteristic": {
+            "it": "Sporata scura (demo)",
+            "en": "Dark spore print (demo)"
+          },
+          "next": "demo-r2"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "demo-q3",
+      "type": "binary",
+      "question": {
+        "it": "[Demo] Lo sporoforo ha forma A o forma B?",
+        "en": "[Demo] Does the fruiting body have shape A or shape B?"
+      },
+      "status": "synthetic",
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "it": "Forma A",
+            "en": "Shape A"
+          },
+          "characteristic": {
+            "it": "Forma A (demo)",
+            "en": "Shape A (demo)"
+          },
+          "next": "demo-q4"
+        },
+        {
+          "id": "b",
+          "label": {
+            "it": "Forma B",
+            "en": "Shape B"
+          },
+          "characteristic": {
+            "it": "Forma B (demo)",
+            "en": "Shape B (demo)"
+          },
+          "next": "demo-r3"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "demo-q4",
+      "type": "binary",
+      "question": {
+        "it": "[Demo] Sul gambo è presente un anello?",
+        "en": "[Demo] Is there a ring on the stem?"
+      },
+      "help": {
+        "it": "Nodo condiviso: vi si arriva da percorsi diversi.",
+        "en": "Shared node: it can be reached from different paths."
+      },
+      "glossary": [
+        "anello",
+        "velo-parziale"
+      ],
+      "status": "synthetic",
+      "options": [
+        {
+          "id": "si",
+          "label": {
+            "it": "Sì",
+            "en": "Yes"
+          },
+          "characteristic": {
+            "it": "Anello presente (demo)",
+            "en": "Ring present (demo)"
+          },
+          "next": "demo-r1"
+        },
+        {
+          "id": "no",
+          "label": {
+            "it": "No",
+            "en": "No"
+          },
+          "characteristic": {
+            "it": "Anello assente (demo)",
+            "en": "Ring absent (demo)"
+          },
+          "next": "demo-r3"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "demo-r1",
+      "groups": [
+        "demo-alfa"
+      ],
+      "status": "synthetic"
+    },
+    {
+      "kind": "result",
+      "id": "demo-r2",
+      "groups": [
+        "demo-beta",
+        "demo-gamma"
+      ],
+      "status": "synthetic"
+    },
+    {
+      "kind": "result",
+      "id": "demo-r3",
+      "groups": [
+        "demo-gamma"
+      ],
+      "note": {
+        "it": "Risultato raggiungibile da più percorsi (dimostrazione).",
+        "en": "Result reachable from several paths (demo)."
+      },
+      "status": "synthetic"
+    }
+  ],
+  "groups": [
+    {
+      "id": "demo-alfa",
+      "name": "Gruppo dimostrativo Alfa",
+      "rank": "other",
+      "status": "synthetic"
+    },
+    {
+      "id": "demo-beta",
+      "name": "Gruppo dimostrativo Beta",
+      "rank": "other",
+      "status": "synthetic"
+    },
+    {
+      "id": "demo-gamma",
+      "name": "Gruppo dimostrativo Gamma",
+      "rank": "other",
+      "status": "synthetic"
+    }
+  ],
+  "images": []
+}

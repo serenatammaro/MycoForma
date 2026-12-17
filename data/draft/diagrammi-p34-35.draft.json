@@ -1,0 +1,2617 @@
+{
+  "schemaVersion": 1,
+  "id": "diagrammi-p34-35",
+  "version": "0.1.0-draft",
+  "title": {
+    "it": "Chiave dai diagrammi p. 34–35 (BOZZA, non validata)",
+    "en": "Key from diagrams p. 34–35 (DRAFT, not validated)"
+  },
+  "description": {
+    "it": "Trascrizione in bozza dei diagrammi \"Funghi a lamelle\" (p. 34) e \"Funghi epigei senza lamelle\" (p. 35). Le frasi delle domande sono state scritte per l'app; etichette e nomi seguono il diagramma. Non usare per riconoscimenti reali.",
+    "en": "Draft transcription of the diagrams \"Funghi a lamelle\" (gilled fungi, p. 34) and \"Funghi epigei senza lamelle\" (epigeous fungi without gills, p. 35). The question sentences were written for the app; labels and names follow the diagram. Do not use for real identifications."
+  },
+  "status": "draft",
+  "root": "radice-lamelle",
+  "sources": [
+    {
+      "document": "Diagramma \"Funghi a lamelle\" (pubblicazione di provenienza da indicare: titolo, autore, editore, anno)",
+      "page": 34,
+      "note": "Pagina 34/77 del documento fornito"
+    },
+    {
+      "document": "Diagramma \"Funghi epigei senza lamelle\" (pubblicazione di provenienza da indicare: titolo, autore, editore, anno)",
+      "page": 35,
+      "note": "Pagina 35/77 del documento fornito"
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "question",
+      "id": "radice-lamelle",
+      "type": "binary",
+      "question": {
+        "it": "Il fungo presenta lamelle?",
+        "en": "Does the mushroom have gills?"
+      },
+      "howToObserve": {
+        "it": "Osserva la parte inferiore del cappello: le lamelle sono sottili lamine disposte a raggiera. Pieghe basse, spesse e ramificate (imenoforo pliciforme) non sono lamelle.",
+        "en": "Look at the underside of the cap: gills are thin blades arranged like the spokes of a wheel. Low, thick, forked folds (a pliciform hymenophore) are not gills."
+      },
+      "glossary": [
+        "lamelle",
+        "imenoforo",
+        "imenoforo-pliciforme"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Titoli dei diagrammi p. 34 (\"Funghi a lamelle\") e p. 35 (\"Funghi epigei senza lamelle\")"
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Domanda iniziale richiesta dal brief: nei diagrammi non compare come domanda ma come titolo delle due pagine.",
+        "Il ramo \"No\" copre solo i funghi EPIGEI (p. 35): i funghi ipogei non sono trattati.",
+        "Rischio di confusione tra lamelle e imenoforo pliciforme (Cantharellus): valutare se l'avvertenza nel testo è sufficiente."
+      ],
+      "options": [
+        {
+          "id": "si",
+          "label": {
+            "it": "Sì",
+            "en": "Yes"
+          },
+          "characteristic": {
+            "it": "Funghi a lamelle",
+            "en": "Gilled fungi"
+          },
+          "next": "a-carne"
+        },
+        {
+          "id": "no",
+          "label": {
+            "it": "No",
+            "en": "No"
+          },
+          "characteristic": {
+            "it": "Funghi epigei senza lamelle",
+            "en": "Epigeous fungi without gills"
+          },
+          "next": "b-cappello"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "a-carne",
+      "type": "binary",
+      "question": {
+        "it": "Com'è la carne del fungo?",
+        "en": "What is the flesh like?"
+      },
+      "help": {
+        "it": "Carne gessosa: si spezza in modo netto, come un gessetto. Carne ± fibrosa: si sfilaccia in fibre.",
+        "en": "Chalky flesh: breaks cleanly, like a piece of chalk. ± fibrous flesh: tears into fibres."
+      },
+      "howToObserve": {
+        "it": "Spezza un piccolo frammento del gambo e osserva se la rottura è netta e granulosa oppure fibrosa.",
+        "en": "Break off a small piece of the stem and see whether the break is clean and granular or fibrous."
+      },
+      "glossary": [
+        "carne-gessosa",
+        "carne-fibrosa"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Primo bivio sotto \"Funghi a lamelle\""
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "gessosa",
+          "label": {
+            "it": "Carne gessosa",
+            "en": "Chalky flesh"
+          },
+          "characteristic": {
+            "it": "Carne gessosa",
+            "en": "Chalky flesh"
+          },
+          "next": "a-gessosa-lattice"
+        },
+        {
+          "id": "fibrosa",
+          "label": {
+            "it": "Carne ± fibrosa",
+            "en": "± fibrous flesh"
+          },
+          "characteristic": {
+            "it": "Carne ± fibrosa",
+            "en": "± fibrous flesh"
+          },
+          "next": "a-fibrosa-sporata"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "a-gessosa-lattice",
+      "type": "binary",
+      "question": {
+        "it": "Spezzando la carne o le lamelle, fuoriesce lattice?",
+        "en": "When the flesh or gills are broken, does latex (milk) ooze out?"
+      },
+      "howToObserve": {
+        "it": "Incidi o spezza delicatamente una lamella o il bordo del cappello e osserva se esce un liquido. In esemplari vecchi o secchi il lattice può essere scarso.",
+        "en": "Gently cut or break a gill or the cap margin and see whether a liquid comes out. Old or dry specimens may produce little latex."
+      },
+      "glossary": [
+        "lattice"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Ramo \"Carne gessosa\""
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "con",
+          "label": {
+            "it": "Con lattice",
+            "en": "With latex"
+          },
+          "characteristic": {
+            "it": "Con lattice",
+            "en": "With latex"
+          },
+          "next": "r-lactarius"
+        },
+        {
+          "id": "senza",
+          "label": {
+            "it": "Senza lattice",
+            "en": "Without latex"
+          },
+          "characteristic": {
+            "it": "Senza lattice",
+            "en": "Without latex"
+          },
+          "next": "r-russula"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-lactarius",
+      "groups": [
+        "lactarius"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Carne gessosa → Con lattice"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-russula",
+      "groups": [
+        "russula"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Carne gessosa → Senza lattice"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-fibrosa-sporata",
+      "type": "multiple",
+      "question": {
+        "it": "Di che colore è la polvere sporale (sporata)?",
+        "en": "What colour is the spore print?"
+      },
+      "help": {
+        "it": "Attenzione: il colore della polvere sporale può essere diverso dal colore delle lamelle.",
+        "en": "Careful: the colour of the spore print may differ from the colour of the gills."
+      },
+      "howToObserve": {
+        "it": "Appoggia il cappello, lamelle in basso, su un foglio metà bianco e metà nero; copri e attendi alcune ore, poi osserva il deposito di spore.",
+        "en": "Place the cap, gills down, on a sheet that is half white and half black; cover it and wait a few hours, then look at the deposit of spores."
+      },
+      "glossary": [
+        "sporata",
+        "lamelle"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Quattro rami colorati sotto \"Carne ± fibrosa\""
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Il diagramma mostra per ogni colore una barra sfumata (es. dal bianco al giallo per \"bianca o biancastra\"): valutare come comunicare le tonalità intermedie."
+      ],
+      "options": [
+        {
+          "id": "bianca",
+          "label": {
+            "it": "Bianca o biancastra",
+            "en": "White or whitish"
+          },
+          "characteristic": {
+            "it": "Polvere sporale bianca o biancastra",
+            "en": "White or whitish spore print"
+          },
+          "next": "a-bianca-struttura"
+        },
+        {
+          "id": "rosa",
+          "label": {
+            "it": "Rosa",
+            "en": "Pink"
+          },
+          "characteristic": {
+            "it": "Polvere sporale rosa",
+            "en": "Pink spore print"
+          },
+          "next": "a-rosa-struttura"
+        },
+        {
+          "id": "bruna-ocra",
+          "label": {
+            "it": "Bruna o ocra",
+            "en": "Brown or ochre"
+          },
+          "characteristic": {
+            "it": "Polvere sporale bruna o ocra",
+            "en": "Brown or ochre spore print"
+          },
+          "next": "a-ocra-lamelle"
+        },
+        {
+          "id": "bruno-porpora-nera",
+          "label": {
+            "it": "Bruno porpora o nera",
+            "en": "Purple-brown or black"
+          },
+          "characteristic": {
+            "it": "Polvere sporale bruno porpora o nera",
+            "en": "Purple-brown or black spore print"
+          },
+          "next": "a-porpora-lamelle"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "a-bianca-struttura",
+      "type": "binary",
+      "question": {
+        "it": "Il fungo è omogeneo o eterogeneo, e come sono le lamelle?",
+        "en": "Is the mushroom homogeneous or heterogeneous, and how are the gills attached?"
+      },
+      "glossary": [
+        "eterogeneo",
+        "omogeneo",
+        "lamelle-libere"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Ramo \"Polvere sporale bianca o biancastra\""
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Ogni opzione combina due caratteri (struttura + inserzione delle lamelle). Se l'utente osserva una combinazione diversa (es. eterogeneo con lamelle non libere) deve usare \"Non so\"."
+      ],
+      "options": [
+        {
+          "id": "eterogenei",
+          "label": {
+            "it": "Funghi eterogenei, lamelle libere",
+            "en": "Heterogeneous fungi, free gills"
+          },
+          "characteristic": {
+            "it": "Funghi eterogenei, lamelle libere",
+            "en": "Heterogeneous fungi, free gills"
+          },
+          "next": "a-bianca-velo"
+        },
+        {
+          "id": "omogenei",
+          "label": {
+            "it": "Funghi omogenei, lamelle non libere",
+            "en": "Homogeneous fungi, gills not free"
+          },
+          "characteristic": {
+            "it": "Funghi omogenei, lamelle non libere",
+            "en": "Homogeneous fungi, gills not free"
+          },
+          "next": "a-bianca-spessore"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "a-bianca-velo",
+      "type": "binary",
+      "question": {
+        "it": "È presente il velo generale?",
+        "en": "Is a universal veil present?"
+      },
+      "howToObserve": {
+        "it": "Cerca i residui del velo generale: volva alla base del gambo (scava con cura: può restare nel terreno) o frammenti sul cappello.",
+        "en": "Look for remains of the universal veil: a volva at the stem base (dig carefully: it can stay in the soil) or fragments on the cap."
+      },
+      "glossary": [
+        "velo-generale",
+        "volva"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Funghi eterogenei, lamelle libere"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "presente",
+          "label": {
+            "it": "Velo generale presente",
+            "en": "Universal veil present"
+          },
+          "characteristic": {
+            "it": "Velo generale presente",
+            "en": "Universal veil present"
+          },
+          "next": "r-amanita-limacella"
+        },
+        {
+          "id": "assente",
+          "label": {
+            "it": "Velo generale assente",
+            "en": "Universal veil absent"
+          },
+          "characteristic": {
+            "it": "Velo generale assente",
+            "en": "Universal veil absent"
+          },
+          "next": "r-lepiotoidi"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-amanita-limacella",
+      "groups": [
+        "amanita",
+        "limacella"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Eterogenei → Velo generale presente"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-lepiotoidi",
+      "groups": [
+        "generi-lepiotoidi"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Eterogenei → Velo generale assente"
+      },
+      "reviewNotes": [
+        "\"Generi lepiotoidi\" è un raggruppamento morfologico: nel diagramma non sono elencati i generi inclusi."
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "a-bianca-spessore",
+      "type": "binary",
+      "question": {
+        "it": "Come sono le lamelle?",
+        "en": "What are the gills like?"
+      },
+      "glossary": [
+        "lamelle-ceracee"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Funghi omogenei, lamelle non libere"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "ceracee",
+          "label": {
+            "it": "Lamelle spesse e ceracee",
+            "en": "Thick, waxy gills"
+          },
+          "characteristic": {
+            "it": "Lamelle spesse e ceracee",
+            "en": "Thick, waxy gills"
+          },
+          "next": "r-igrofori"
+        },
+        {
+          "id": "sottili",
+          "label": {
+            "it": "Lamelle sottili, non particolarmente spesse",
+            "en": "Thin gills, not particularly thick"
+          },
+          "characteristic": {
+            "it": "Lamelle sottili, non particolarmente spesse",
+            "en": "Thin gills, not particularly thick"
+          },
+          "next": "a-bianca-inserzione"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-igrofori",
+      "groups": [
+        "hygrophorus",
+        "hygrocybe",
+        "cuphophyllus",
+        "laccaria"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Omogenei → Lamelle spesse e ceracee"
+      },
+      "annotations": {
+        "laccaria": {
+          "parenthesized": true
+        }
+      },
+      "reviewNotes": [
+        "Laccaria compare tra parentesi qui e senza parentesi nel ramo \"Più esili e/o elastici/fibrosi\"."
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "a-bianca-inserzione",
+      "type": "binary",
+      "question": {
+        "it": "Le lamelle sono decorrenti?",
+        "en": "Are the gills decurrent?"
+      },
+      "glossary": [
+        "lamelle-decorrenti"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Omogenei → Lamelle sottili"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "decorrenti",
+          "label": {
+            "it": "Lamelle decorrenti",
+            "en": "Decurrent gills"
+          },
+          "characteristic": {
+            "it": "Lamelle decorrenti",
+            "en": "Decurrent gills"
+          },
+          "next": "a-bianca-substrato"
+        },
+        {
+          "id": "non-decorrenti",
+          "label": {
+            "it": "Lamelle non decorrenti",
+            "en": "Gills not decurrent"
+          },
+          "characteristic": {
+            "it": "Lamelle non decorrenti",
+            "en": "Gills not decurrent"
+          },
+          "next": "a-bianca-taglia"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "a-bianca-substrato",
+      "type": "binary",
+      "question": {
+        "it": "Dove cresce il fungo?",
+        "en": "Where is the mushroom growing?"
+      },
+      "howToObserve": {
+        "it": "Controlla se il fungo nasce dal terreno o dal legno (tronchi, ceppaie, rami). Il legno può essere interrato: scava con cura alla base.",
+        "en": "Check whether the mushroom grows from the soil or from wood (trunks, stumps, branches). The wood may be buried: dig carefully at the base."
+      },
+      "glossary": [
+        "terricolo",
+        "lignicolo"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Omogenei → Sottili → Decorrenti"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "terricoli",
+          "label": {
+            "it": "Terricoli",
+            "en": "On soil (terricolous)"
+          },
+          "characteristic": {
+            "it": "Terricolo",
+            "en": "Growing on soil"
+          },
+          "next": "r-bianca-terricoli"
+        },
+        {
+          "id": "lignicoli",
+          "label": {
+            "it": "Lignicoli",
+            "en": "On wood (lignicolous)"
+          },
+          "characteristic": {
+            "it": "Lignicolo",
+            "en": "Growing on wood"
+          },
+          "next": "r-bianca-lignicoli"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-bianca-terricoli",
+      "groups": [
+        "clitocybe",
+        "lepista",
+        "leucopaxillus",
+        "catathelasma"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → … → Decorrenti → Terricoli"
+      },
+      "annotations": {
+        "lepista": {
+          "suffix": "p.p."
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-bianca-lignicoli",
+      "groups": [
+        "pleurotus",
+        "hohenbuehelia",
+        "lentinus",
+        "lentinellus",
+        "omphalotus",
+        "armillaria"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → … → Decorrenti → Lignicoli"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-bianca-taglia",
+      "type": "binary",
+      "question": {
+        "it": "Che consistenza e dimensioni ha lo sporoforo?",
+        "en": "What texture and size is the fruiting body?"
+      },
+      "glossary": [
+        "sporoforo"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → Omogenei → Sottili → Non decorrenti"
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Criterio dimensionale non quantificato nel diagramma (\"medio-grandi\"): valutare se aggiungere un riferimento."
+      ],
+      "options": [
+        {
+          "id": "carnosi",
+          "label": {
+            "it": "Carnosi, medio-grandi",
+            "en": "Fleshy, medium to large"
+          },
+          "characteristic": {
+            "it": "Carnosi, medio-grandi",
+            "en": "Fleshy, medium to large"
+          },
+          "next": "r-bianca-carnosi"
+        },
+        {
+          "id": "esili",
+          "label": {
+            "it": "Più esili e/o elastici/fibrosi",
+            "en": "More slender and/or elastic/fibrous"
+          },
+          "characteristic": {
+            "it": "Più esili e/o elastici/fibrosi",
+            "en": "More slender and/or elastic/fibrous"
+          },
+          "next": "r-bianca-esili"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-bianca-carnosi",
+      "groups": [
+        "tricholoma",
+        "lepista",
+        "melanoleuca",
+        "lyophyllum"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → … → Non decorrenti → Carnosi, medio-grandi"
+      },
+      "annotations": {
+        "lepista": {
+          "suffix": "p.p."
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-bianca-esili",
+      "groups": [
+        "collybia",
+        "marasmius",
+        "mycena",
+        "laccaria",
+        "flammulina",
+        "xerula"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bianca → … → Non decorrenti → Più esili"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-rosa-struttura",
+      "type": "binary",
+      "question": {
+        "it": "Il fungo è omogeneo o eterogeneo?",
+        "en": "Is the mushroom homogeneous or heterogeneous?"
+      },
+      "glossary": [
+        "omogeneo",
+        "eterogeneo",
+        "lamelle-libere"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Ramo \"Polvere sporale rosa\""
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "omogenei",
+          "label": {
+            "it": "Omogenei",
+            "en": "Homogeneous"
+          },
+          "characteristic": {
+            "it": "Omogenei",
+            "en": "Homogeneous"
+          },
+          "next": "r-rosa-omogenei"
+        },
+        {
+          "id": "eterogenei",
+          "label": {
+            "it": "Eterogenei, lamelle libere",
+            "en": "Heterogeneous, free gills"
+          },
+          "characteristic": {
+            "it": "Eterogenei, lamelle libere",
+            "en": "Heterogeneous, free gills"
+          },
+          "next": "a-rosa-volva"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-rosa-omogenei",
+      "groups": [
+        "entoloma",
+        "clitopilus",
+        "rhodocybe"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Rosa → Omogenei"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-rosa-volva",
+      "type": "binary",
+      "question": {
+        "it": "Alla base del gambo è presente una volva?",
+        "en": "Is there a volva at the base of the stem?"
+      },
+      "howToObserve": {
+        "it": "Scava con cura alla base del gambo: la volva può restare nel terreno.",
+        "en": "Dig carefully around the stem base: the volva can stay in the soil."
+      },
+      "glossary": [
+        "volva"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Rosa → Eterogenei, lamelle libere (annotazioni tra parentesi)"
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Nel diagramma questo NON è un bivio: è un unico riquadro \"Pluteus (senza volva) / Volvariella (con volva)\". La domanda è stata ricavata dalle annotazioni tra parentesi. Scelta confermata dal committente (13/12/2026); resta da validare da parte del micologo."
+      ],
+      "options": [
+        {
+          "id": "assente",
+          "label": {
+            "it": "Senza volva",
+            "en": "Without volva"
+          },
+          "characteristic": {
+            "it": "Senza volva",
+            "en": "Without volva"
+          },
+          "next": "r-pluteus"
+        },
+        {
+          "id": "presente",
+          "label": {
+            "it": "Con volva",
+            "en": "With volva"
+          },
+          "characteristic": {
+            "it": "Con volva",
+            "en": "With volva"
+          },
+          "next": "r-volvariella"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-pluteus",
+      "groups": [
+        "pluteus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Rosa → Eterogenei → \"Pluteus (senza volva)\""
+      },
+      "annotations": {
+        "pluteus": {
+          "suffix": "(senza volva)"
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-volvariella",
+      "groups": [
+        "volvariella"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Rosa → Eterogenei → \"Volvariella (con volva)\""
+      },
+      "annotations": {
+        "volvariella": {
+          "suffix": "(con volva)"
+        }
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-ocra-lamelle",
+      "type": "binary",
+      "question": {
+        "it": "Le lamelle sono decorrenti?",
+        "en": "Are the gills decurrent?"
+      },
+      "glossary": [
+        "lamelle-decorrenti"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Ramo \"Polvere sporale bruna o ocra\""
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "decorrenti",
+          "label": {
+            "it": "Lamelle decorrenti",
+            "en": "Decurrent gills"
+          },
+          "characteristic": {
+            "it": "Lamelle decorrenti",
+            "en": "Decurrent gills"
+          },
+          "next": "r-paxillus"
+        },
+        {
+          "id": "non-decorrenti",
+          "label": {
+            "it": "Lamelle non decorrenti",
+            "en": "Gills not decurrent"
+          },
+          "characteristic": {
+            "it": "Lamelle non decorrenti",
+            "en": "Gills not decurrent"
+          },
+          "next": "a-ocra-velo"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-paxillus",
+      "groups": [
+        "paxillus",
+        "tubaria"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruna o ocra → Lamelle decorrenti"
+      },
+      "annotations": {
+        "tubaria": {
+          "parenthesized": true
+        }
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-ocra-velo",
+      "type": "multiple",
+      "question": {
+        "it": "Che resti di velo parziale sono presenti?",
+        "en": "What remains of a partial veil are present?"
+      },
+      "howToObserve": {
+        "it": "Osserva il gambo e il margine del cappello, meglio su esemplari giovani: un anello membranoso o una cortina fibrillosa possono sparire negli esemplari adulti.",
+        "en": "Look at the stem and the cap margin, preferably on young specimens: a membranous ring or a fibrillose cortina can disappear in mature specimens."
+      },
+      "glossary": [
+        "velo-parziale",
+        "anello",
+        "cortina"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruna o ocra → Lamelle non decorrenti"
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Inocybe e Hebeloma compaiono sia in \"Con cortina\" sia in \"Senza velo parziale\"; Agrocybe p.p. sia in \"Con anello\" sia in \"Senza velo parziale\"."
+      ],
+      "options": [
+        {
+          "id": "anello",
+          "label": {
+            "it": "Con anello",
+            "en": "With a ring"
+          },
+          "characteristic": {
+            "it": "Con anello",
+            "en": "With a ring"
+          },
+          "next": "r-ocra-anello"
+        },
+        {
+          "id": "cortina",
+          "label": {
+            "it": "Con cortina",
+            "en": "With a cortina"
+          },
+          "characteristic": {
+            "it": "Con cortina",
+            "en": "With a cortina"
+          },
+          "next": "r-ocra-cortina"
+        },
+        {
+          "id": "senza",
+          "label": {
+            "it": "Senza velo parziale",
+            "en": "Without a partial veil"
+          },
+          "characteristic": {
+            "it": "Senza velo parziale",
+            "en": "Without a partial veil"
+          },
+          "next": "r-ocra-senza-velo"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-ocra-anello",
+      "groups": [
+        "pholiota",
+        "agrocybe",
+        "gymnopilus-spectabilis",
+        "hebeloma-radicosum",
+        "galerina",
+        "cortinarius-caperatus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruna o ocra → Non decorrenti → Con anello"
+      },
+      "annotations": {
+        "agrocybe": {
+          "suffix": "p.p."
+        }
+      },
+      "reviewNotes": [
+        "Il riquadro cita tre specie come eccezioni dentro generi che altrove compaiono in altri rami (Gymnopilus, Hebeloma, Cortinarius)."
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-ocra-cortina",
+      "groups": [
+        "cortinarius",
+        "inocybe",
+        "hebeloma"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruna o ocra → Non decorrenti → Con cortina"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-ocra-senza-velo",
+      "groups": [
+        "inocybe",
+        "hebeloma",
+        "bolbitius",
+        "conocybe",
+        "gymnopilus",
+        "agrocybe"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruna o ocra → Non decorrenti → Senza velo parziale"
+      },
+      "annotations": {
+        "agrocybe": {
+          "suffix": "p.p."
+        }
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-porpora-lamelle",
+      "type": "binary",
+      "question": {
+        "it": "Le lamelle sono decorrenti?",
+        "en": "Are the gills decurrent?"
+      },
+      "glossary": [
+        "lamelle-decorrenti"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Ramo \"Polvere sporale bruno porpora o nera\""
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "decorrenti",
+          "label": {
+            "it": "Lamelle decorrenti",
+            "en": "Decurrent gills"
+          },
+          "characteristic": {
+            "it": "Lamelle decorrenti",
+            "en": "Decurrent gills"
+          },
+          "next": "r-gomphidius"
+        },
+        {
+          "id": "non-decorrenti",
+          "label": {
+            "it": "Lamelle non decorrenti",
+            "en": "Gills not decurrent"
+          },
+          "characteristic": {
+            "it": "Lamelle non decorrenti",
+            "en": "Gills not decurrent"
+          },
+          "next": "a-porpora-anello"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-gomphidius",
+      "groups": [
+        "gomphidius",
+        "chroogomphus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruno porpora o nera → Lamelle decorrenti"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "a-porpora-anello",
+      "type": "binary",
+      "question": {
+        "it": "Sul gambo è presente l'anello?",
+        "en": "Is there a ring on the stem?"
+      },
+      "glossary": [
+        "anello"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruno porpora o nera → Lamelle non decorrenti"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "con",
+          "label": {
+            "it": "Con anello",
+            "en": "With a ring"
+          },
+          "characteristic": {
+            "it": "Con anello",
+            "en": "With a ring"
+          },
+          "next": "r-porpora-anello"
+        },
+        {
+          "id": "senza",
+          "label": {
+            "it": "Senza anello",
+            "en": "Without a ring"
+          },
+          "characteristic": {
+            "it": "Senza anello",
+            "en": "Without a ring"
+          },
+          "next": "r-porpora-senza-anello"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-porpora-anello",
+      "groups": [
+        "agaricus",
+        "stropharia",
+        "panaeolus-semiovatus",
+        "coprinus-comatus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruno porpora o nera → Non decorrenti → Con anello"
+      },
+      "annotations": {
+        "panaeolus-semiovatus": {
+          "parenthesized": true
+        },
+        "coprinus-comatus": {
+          "parenthesized": true
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-porpora-senza-anello",
+      "groups": [
+        "hypholoma",
+        "psilocybe",
+        "coprinus",
+        "panaeolus",
+        "psathyrella"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi a lamelle\"",
+        "page": 34,
+        "locator": "Bruno porpora o nera → Non decorrenti → Senza anello"
+      },
+      "reviewNotes": [
+        "\"Coprinus\" è qui inteso in senso tradizionale (ampio): verificare la nomenclatura attuale."
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "b-cappello",
+      "type": "binary",
+      "question": {
+        "it": "Lo sporoforo ha un cappello ben distinto?",
+        "en": "Does the fruiting body have a well-defined cap?"
+      },
+      "glossary": [
+        "sporoforo"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Primo bivio sotto \"Funghi epigei senza lamelle\""
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Alcuni gruppi sono raggiungibili da entrambi i rami (Leotia, Cudonia, Cordyceps, Craterellus p.p.; imenoforo ad aculei e a tubuli e pori tramite le linee tratteggiate)."
+      ],
+      "options": [
+        {
+          "id": "si",
+          "label": {
+            "it": "Sporoforo con cappello ben distinto",
+            "en": "Fruiting body with a well-defined cap"
+          },
+          "characteristic": {
+            "it": "Sporoforo con cappello ben distinto",
+            "en": "Fruiting body with a well-defined cap"
+          },
+          "next": "b-cap-tipo"
+        },
+        {
+          "id": "no",
+          "label": {
+            "it": "Assenza di un vero e proprio cappello",
+            "en": "No true cap"
+          },
+          "characteristic": {
+            "it": "Assenza di un vero e proprio cappello",
+            "en": "No true cap"
+          },
+          "next": "b-nocap-forma"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "b-cap-tipo",
+      "type": "multiple",
+      "question": {
+        "it": "Com'è il cappello (o lo sporoforo)?",
+        "en": "What is the cap (or the fruiting body) like?"
+      },
+      "howToObserve": {
+        "it": "Guarda la forma del cappello e la sua parte inferiore: pieghe, aculei, tubuli e pori, oppure una mitra a cervello o ad alveoli.",
+        "en": "Look at the shape of the cap and its underside: folds, spines, tubes and pores, or a brain-like or honeycombed head (mitre)."
+      },
+      "glossary": [
+        "imenoforo-pliciforme",
+        "aculei",
+        "tubuli",
+        "pori",
+        "mitra"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Sette rami attorno a \"Sporoforo con cappello ben distinto\""
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Domanda a 7 opzioni ricavata dalla disposizione a raggiera: l'ordine delle opzioni non è indicato nel diagramma."
+      ],
+      "options": [
+        {
+          "id": "pliciforme",
+          "label": {
+            "it": "Cappello con imenoforo pliciforme",
+            "en": "Cap with a pliciform (folded) hymenophore"
+          },
+          "characteristic": {
+            "it": "Cappello con imenoforo pliciforme",
+            "en": "Cap with a pliciform (folded) hymenophore"
+          },
+          "next": "r-cantharellus"
+        },
+        {
+          "id": "chiodo",
+          "label": {
+            "it": "Sporoforo a forma di chiodo",
+            "en": "Nail-shaped fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo a forma di chiodo",
+            "en": "Nail-shaped fruiting body"
+          },
+          "next": "r-cap-chiodo"
+        },
+        {
+          "id": "mitra-cerebriforme",
+          "label": {
+            "it": "Cappello (mitra) cerebriforme",
+            "en": "Brain-like cap (mitre)"
+          },
+          "characteristic": {
+            "it": "Cappello (mitra) cerebriforme",
+            "en": "Brain-like cap (mitre)"
+          },
+          "next": "r-gyromitra"
+        },
+        {
+          "id": "mitra-alveoli",
+          "label": {
+            "it": "Cappello (mitra) formato da alveoli",
+            "en": "Cap (mitre) made of pits (honeycombed)"
+          },
+          "characteristic": {
+            "it": "Cappello (mitra) formato da alveoli",
+            "en": "Cap (mitre) made of pits (honeycombed)"
+          },
+          "next": "r-morchella"
+        },
+        {
+          "id": "sella",
+          "label": {
+            "it": "Cappello a forma di sella, coppa o ditale",
+            "en": "Saddle-, cup- or thimble-shaped cap"
+          },
+          "characteristic": {
+            "it": "Cappello a forma di sella, coppa o ditale",
+            "en": "Saddle-, cup- or thimble-shaped cap"
+          },
+          "next": "r-helvella"
+        },
+        {
+          "id": "aculei",
+          "label": {
+            "it": "Cappello con imenoforo ad aculei",
+            "en": "Cap with a spiny (toothed) hymenophore"
+          },
+          "characteristic": {
+            "it": "Cappello con imenoforo ad aculei",
+            "en": "Cap with a spiny (toothed) hymenophore"
+          },
+          "next": "r-aculei"
+        },
+        {
+          "id": "tubuli",
+          "label": {
+            "it": "Cappello con imenoforo a tubuli e pori",
+            "en": "Cap with a hymenophore of tubes and pores"
+          },
+          "characteristic": {
+            "it": "Cappello con imenoforo a tubuli e pori",
+            "en": "Cap with a hymenophore of tubes and pores"
+          },
+          "next": "b-tubuli-consistenza"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-cantharellus",
+      "groups": [
+        "cantharellus",
+        "craterellus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Con cappello → Imenoforo pliciforme"
+      },
+      "annotations": {
+        "craterellus": {
+          "suffix": "p.p."
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-cap-chiodo",
+      "groups": [
+        "leotia",
+        "cudonia",
+        "cordyceps"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Con cappello → A forma di chiodo"
+      },
+      "annotations": {
+        "cordyceps": {
+          "parenthesized": true
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-gyromitra",
+      "groups": [
+        "gyromitra"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Con cappello → Mitra cerebriforme"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-morchella",
+      "groups": [
+        "morchella",
+        "mitrophora"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Con cappello → Mitra formata da alveoli"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-helvella",
+      "groups": [
+        "helvella",
+        "verpa",
+        "phallus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Con cappello → Sella, coppa o ditale"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-aculei",
+      "groups": [
+        "hydnaceae",
+        "pseudohydnum"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Cappello con imenoforo ad aculei (raggiungibile anche dal ramo senza cappello, linea tratteggiata)"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "b-tubuli-consistenza",
+      "type": "binary",
+      "question": {
+        "it": "Che consistenza ha il fungo e si separa l'imenoforo?",
+        "en": "What is the texture, and does the hymenophore separate?"
+      },
+      "howToObserve": {
+        "it": "Prova a staccare delicatamente lo strato di tubuli dalla carne del cappello con un dito o un coltellino.",
+        "en": "Gently try to peel the layer of tubes away from the cap flesh with a finger or a small knife."
+      },
+      "glossary": [
+        "tubuli",
+        "pori",
+        "imenoforo-separabile"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Con cappello → Imenoforo a tubuli e pori"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "carnosa",
+          "label": {
+            "it": "Consistenza ± carnosa, imenoforo separabile (Boletaceae)",
+            "en": "± fleshy texture, separable hymenophore (Boletaceae)"
+          },
+          "characteristic": {
+            "it": "Consistenza ± carnosa, imenoforo separabile",
+            "en": "± fleshy texture, separable hymenophore"
+          },
+          "next": "b-boletaceae-anello"
+        },
+        {
+          "id": "coriacea",
+          "label": {
+            "it": "Consistenza ± coriacea, imenoforo non separabile",
+            "en": "± leathery texture, hymenophore not separable"
+          },
+          "characteristic": {
+            "it": "Consistenza ± coriacea, imenoforo non separabile",
+            "en": "± leathery texture, hymenophore not separable"
+          },
+          "next": "r-polyporaceae"
+        }
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "b-boletaceae-anello",
+      "type": "binary",
+      "question": {
+        "it": "Sul gambo è presente l'anello?",
+        "en": "Is there a ring on the stem?"
+      },
+      "glossary": [
+        "anello"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Con cappello → Tubuli e pori → ± carnosa (Boletaceae)"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "con",
+          "label": {
+            "it": "Con anello",
+            "en": "With a ring"
+          },
+          "characteristic": {
+            "it": "Con anello",
+            "en": "With a ring"
+          },
+          "next": "r-boletaceae-anello"
+        },
+        {
+          "id": "senza",
+          "label": {
+            "it": "Senza anello",
+            "en": "Without a ring"
+          },
+          "characteristic": {
+            "it": "Senza anello",
+            "en": "Without a ring"
+          },
+          "next": "r-boletaceae-senza-anello"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-boletaceae-anello",
+      "groups": [
+        "suillus",
+        "strobilomyces"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Boletaceae → Con anello"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-boletaceae-senza-anello",
+      "groups": [
+        "boletus",
+        "xerocomus",
+        "suillus",
+        "leccinum",
+        "tylopilus",
+        "porphyrellus",
+        "gyroporus",
+        "gyrodon",
+        "chalciporus",
+        "buchwaldoboletus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Boletaceae → Senza anello"
+      },
+      "reviewNotes": [
+        "Suillus compare sia \"Con anello\" sia \"Senza anello\". Diversi generi sono oggi inquadrati in famiglie diverse da Boletaceae (es. Suillus, Gyroporus): verificare."
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-polyporaceae",
+      "groups": [
+        "polyporaceae"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Consistenza ± coriacea, imenoforo non separabile (raggiungibile anche dal ramo senza cappello, linea tratteggiata \"(imenoforo a tubuli e pori)\")"
+      }
+    },
+    {
+      "kind": "question",
+      "id": "b-nocap-forma",
+      "type": "multiple",
+      "question": {
+        "it": "Che forma ha lo sporoforo?",
+        "en": "What shape is the fruiting body?"
+      },
+      "glossary": [
+        "sporoforo",
+        "aculei",
+        "tubuli",
+        "pori"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Rami attorno a \"Assenza di un vero e proprio cappello\" (le ultime due opzioni corrispondono alle linee tratteggiate)"
+      },
+      "status": "draft",
+      "reviewNotes": [
+        "Le opzioni \"Imenoforo ad aculei\" e \"Imenoforo a tubuli e pori\" traducono le linee tratteggiate del diagramma e portano agli stessi riquadri del ramo con cappello.",
+        "Domanda a 9 opzioni: l'ordine non è indicato nel diagramma."
+      ],
+      "options": [
+        {
+          "id": "coralloide",
+          "label": {
+            "it": "Sporoforo ± coralloide",
+            "en": "± coral-like fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo ± coralloide",
+            "en": "± coral-like fruiting body"
+          },
+          "next": "r-coralloide"
+        },
+        {
+          "id": "gelatinoso",
+          "label": {
+            "it": "Sporoforo gelatinoso, cerebriforme",
+            "en": "Gelatinous, brain-like fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo gelatinoso, cerebriforme",
+            "en": "Gelatinous, brain-like fruiting body"
+          },
+          "next": "r-tremella"
+        },
+        {
+          "id": "stella",
+          "label": {
+            "it": "Sporoforo a forma di stella",
+            "en": "Star-shaped fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo a forma di stella",
+            "en": "Star-shaped fruiting body"
+          },
+          "next": "r-stella"
+        },
+        {
+          "id": "chiodo",
+          "label": {
+            "it": "Sporoforo a forma di chiodo o spatola",
+            "en": "Nail- or spatula-shaped fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo a forma di chiodo o spatola",
+            "en": "Nail- or spatula-shaped fruiting body"
+          },
+          "next": "r-nocap-chiodo"
+        },
+        {
+          "id": "clava",
+          "label": {
+            "it": "Sporoforo a forma di clava o di trombetta",
+            "en": "Club- or trumpet-shaped fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo a forma di clava o di trombetta",
+            "en": "Club- or trumpet-shaped fruiting body"
+          },
+          "next": "r-clava"
+        },
+        {
+          "id": "coppa",
+          "label": {
+            "it": "Sporoforo a forma di coppa o di orecchio",
+            "en": "Cup- or ear-shaped fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo a forma di coppa o di orecchio",
+            "en": "Cup- or ear-shaped fruiting body"
+          },
+          "next": "b-coppa-consistenza"
+        },
+        {
+          "id": "globosa",
+          "label": {
+            "it": "Sporoforo di forma ± globosa",
+            "en": "± globose (round) fruiting body"
+          },
+          "characteristic": {
+            "it": "Sporoforo di forma ± globosa",
+            "en": "± globose (round) fruiting body"
+          },
+          "next": "b-globosa"
+        },
+        {
+          "id": "aculei",
+          "label": {
+            "it": "Imenoforo ad aculei",
+            "en": "Spiny (toothed) hymenophore"
+          },
+          "characteristic": {
+            "it": "Imenoforo ad aculei",
+            "en": "Spiny (toothed) hymenophore"
+          },
+          "next": "r-aculei"
+        },
+        {
+          "id": "tubuli",
+          "label": {
+            "it": "Imenoforo a tubuli e pori",
+            "en": "Hymenophore of tubes and pores"
+          },
+          "characteristic": {
+            "it": "Imenoforo a tubuli e pori",
+            "en": "Hymenophore of tubes and pores"
+          },
+          "next": "r-polyporaceae"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-coralloide",
+      "groups": [
+        "ramaria",
+        "clavulina",
+        "clavulinopsis",
+        "calocera"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Senza cappello → ± coralloide"
+      },
+      "annotations": {
+        "calocera": {
+          "suffix": "(gelatinoso)"
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-tremella",
+      "groups": [
+        "tremella",
+        "exidia"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Senza cappello → Gelatinoso, cerebriforme"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-stella",
+      "groups": [
+        "geastrum",
+        "astraeus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Senza cappello → A forma di stella"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-nocap-chiodo",
+      "groups": [
+        "leotia",
+        "cudonia",
+        "spathularia",
+        "geoglossum",
+        "cordyceps"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Senza cappello → A forma di chiodo o spatola"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-clava",
+      "groups": [
+        "clavariadelphus",
+        "gomphus",
+        "clavaria",
+        "cordyceps",
+        "craterellus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Senza cappello → A forma di clava o di trombetta"
+      },
+      "annotations": {
+        "craterellus": {
+          "suffix": "p.p."
+        }
+      }
+    },
+    {
+      "kind": "question",
+      "id": "b-coppa-consistenza",
+      "type": "binary",
+      "question": {
+        "it": "Che consistenza ha lo sporoforo?",
+        "en": "What is the texture of the fruiting body?"
+      },
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Senza cappello → A forma di coppa o di orecchio"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "gelatinosa",
+          "label": {
+            "it": "Consistenza gelatinosa",
+            "en": "Gelatinous texture"
+          },
+          "characteristic": {
+            "it": "Consistenza gelatinosa",
+            "en": "Gelatinous texture"
+          },
+          "next": "r-auricularia"
+        },
+        {
+          "id": "ceracea",
+          "label": {
+            "it": "Consistenza ± ceracea",
+            "en": "± waxy texture"
+          },
+          "characteristic": {
+            "it": "Consistenza ± ceracea",
+            "en": "± waxy texture"
+          },
+          "next": "r-ascomiceti"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-auricularia",
+      "groups": [
+        "auricularia"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Coppa o orecchio → Consistenza gelatinosa"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-ascomiceti",
+      "groups": [
+        "ascomiceti"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Coppa o orecchio → Consistenza ± ceracea"
+      },
+      "annotations": {
+        "ascomiceti": {
+          "suffix": "(Peziza, Otidea, Tarzetta…)"
+        }
+      },
+      "reviewNotes": [
+        "\"Ascomiceti\" è un raggruppamento molto ampio; i generi tra parentesi sono esempi (\"…\" nel diagramma)."
+      ]
+    },
+    {
+      "kind": "question",
+      "id": "b-globosa",
+      "type": "multiple",
+      "question": {
+        "it": "Come sono la gleba e il peridio?",
+        "en": "What are the gleba and the peridium like?"
+      },
+      "howToObserve": {
+        "it": "Taglia l'esemplare a metà dall'alto in basso e osserva il colore e la consistenza dell'interno (gleba) e dell'involucro (peridio).",
+        "en": "Cut the specimen in half from top to bottom and look at the colour and texture of the inside (gleba) and of the outer skin (peridium)."
+      },
+      "glossary": [
+        "gleba",
+        "peridio"
+      ],
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Senza cappello → Di forma ± globosa"
+      },
+      "status": "draft",
+      "options": [
+        {
+          "id": "gleba-bianca",
+          "label": {
+            "it": "Gleba bianca, poi giallo verdastra, tenera",
+            "en": "Gleba white, then greenish yellow, soft"
+          },
+          "characteristic": {
+            "it": "Gleba bianca, poi giallo verdastra, tenera",
+            "en": "Gleba white, then greenish yellow, soft"
+          },
+          "next": "r-lycoperdaceae"
+        },
+        {
+          "id": "gleba-scura",
+          "label": {
+            "it": "Gleba presto bruna o nera, compatta; peridio coriaceo",
+            "en": "Gleba soon brown or black, firm; leathery peridium"
+          },
+          "characteristic": {
+            "it": "Gleba presto bruna o nera, compatta; peridio coriaceo",
+            "en": "Gleba soon brown or black, firm; leathery peridium"
+          },
+          "next": "r-scleroderma"
+        },
+        {
+          "id": "peridio-gelatinoso",
+          "label": {
+            "it": "Peridio gelatinoso, parte interna compatta, con gleba verdastra",
+            "en": "Gelatinous peridium, firm inner part, with greenish gleba"
+          },
+          "characteristic": {
+            "it": "Peridio gelatinoso, parte interna compatta, con gleba verdastra",
+            "en": "Gelatinous peridium, firm inner part, with greenish gleba"
+          },
+          "next": "r-phallales"
+        }
+      ]
+    },
+    {
+      "kind": "result",
+      "id": "r-lycoperdaceae",
+      "groups": [
+        "lycoperdaceae"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Globosa → Gleba bianca, poi giallo verdastra"
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-scleroderma",
+      "groups": [
+        "scleroderma",
+        "pisolithus"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Globosa → Gleba presto bruna o nera; peridio coriaceo"
+      },
+      "annotations": {
+        "pisolithus": {
+          "suffix": "(a cellette)"
+        }
+      }
+    },
+    {
+      "kind": "result",
+      "id": "r-phallales",
+      "groups": [
+        "phallales"
+      ],
+      "status": "draft",
+      "source": {
+        "document": "Diagramma \"Funghi epigei senza lamelle\"",
+        "page": 35,
+        "locator": "Globosa → Peridio gelatinoso, gleba verdastra"
+      },
+      "annotations": {
+        "phallales": {
+          "prefix": "cfr.",
+          "suffix": "(esemplari giovani)"
+        }
+      },
+      "reviewNotes": [
+        "Riferimento indicativo (\"cfr.\") a esemplari giovani, allo stadio di \"uovo\". Phallus compare anche nel ramo con cappello (sella, coppa o ditale)."
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "lactarius",
+      "name": "Lactarius",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "russula",
+      "name": "Russula",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "amanita",
+      "name": "Amanita",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "limacella",
+      "name": "Limacella",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "generi-lepiotoidi",
+      "name": "Generi lepiotoidi",
+      "rank": "morphological_group",
+      "status": "draft"
+    },
+    {
+      "id": "hygrophorus",
+      "name": "Hygrophorus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "hygrocybe",
+      "name": "Hygrocybe",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "cuphophyllus",
+      "name": "Cuphophyllus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "laccaria",
+      "name": "Laccaria",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "clitocybe",
+      "name": "Clitocybe",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "lepista",
+      "name": "Lepista",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "leucopaxillus",
+      "name": "Leucopaxillus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "catathelasma",
+      "name": "Catathelasma",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "pleurotus",
+      "name": "Pleurotus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "hohenbuehelia",
+      "name": "Hohenbuehelia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "lentinus",
+      "name": "Lentinus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "lentinellus",
+      "name": "Lentinellus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "omphalotus",
+      "name": "Omphalotus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "armillaria",
+      "name": "Armillaria",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "tricholoma",
+      "name": "Tricholoma",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "melanoleuca",
+      "name": "Melanoleuca",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "lyophyllum",
+      "name": "Lyophyllum",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "collybia",
+      "name": "Collybia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "marasmius",
+      "name": "Marasmius",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "mycena",
+      "name": "Mycena",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "flammulina",
+      "name": "Flammulina",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "xerula",
+      "name": "Xerula",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "entoloma",
+      "name": "Entoloma",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "clitopilus",
+      "name": "Clitopilus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "rhodocybe",
+      "name": "Rhodocybe",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "pluteus",
+      "name": "Pluteus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "volvariella",
+      "name": "Volvariella",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "paxillus",
+      "name": "Paxillus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "tubaria",
+      "name": "Tubaria",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "pholiota",
+      "name": "Pholiota",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "agrocybe",
+      "name": "Agrocybe",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "gymnopilus-spectabilis",
+      "name": "Gymnopilus spectabilis",
+      "rank": "species",
+      "status": "draft"
+    },
+    {
+      "id": "hebeloma-radicosum",
+      "name": "Hebeloma radicosum",
+      "rank": "species",
+      "status": "draft"
+    },
+    {
+      "id": "galerina",
+      "name": "Galerina",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "cortinarius-caperatus",
+      "name": "Cortinarius caperatus",
+      "rank": "species",
+      "status": "draft"
+    },
+    {
+      "id": "cortinarius",
+      "name": "Cortinarius",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "inocybe",
+      "name": "Inocybe",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "hebeloma",
+      "name": "Hebeloma",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "bolbitius",
+      "name": "Bolbitius",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "conocybe",
+      "name": "Conocybe",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "gymnopilus",
+      "name": "Gymnopilus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "gomphidius",
+      "name": "Gomphidius",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "chroogomphus",
+      "name": "Chroogomphus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "agaricus",
+      "name": "Agaricus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "stropharia",
+      "name": "Stropharia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "panaeolus-semiovatus",
+      "name": "Panaeolus semiovatus",
+      "rank": "species",
+      "status": "draft"
+    },
+    {
+      "id": "coprinus-comatus",
+      "name": "Coprinus comatus",
+      "rank": "species",
+      "status": "draft"
+    },
+    {
+      "id": "hypholoma",
+      "name": "Hypholoma",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "psilocybe",
+      "name": "Psilocybe",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "coprinus",
+      "name": "Coprinus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "panaeolus",
+      "name": "Panaeolus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "psathyrella",
+      "name": "Psathyrella",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "cantharellus",
+      "name": "Cantharellus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "craterellus",
+      "name": "Craterellus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "leotia",
+      "name": "Leotia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "cudonia",
+      "name": "Cudonia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "cordyceps",
+      "name": "Cordyceps",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "gyromitra",
+      "name": "Gyromitra",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "morchella",
+      "name": "Morchella",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "mitrophora",
+      "name": "Mitrophora",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "helvella",
+      "name": "Helvella",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "verpa",
+      "name": "Verpa",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "phallus",
+      "name": "Phallus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "hydnaceae",
+      "name": "Hydnaceae",
+      "rank": "family",
+      "status": "draft"
+    },
+    {
+      "id": "pseudohydnum",
+      "name": "Pseudohydnum",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "suillus",
+      "name": "Suillus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "strobilomyces",
+      "name": "Strobilomyces",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "boletus",
+      "name": "Boletus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "xerocomus",
+      "name": "Xerocomus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "leccinum",
+      "name": "Leccinum",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "tylopilus",
+      "name": "Tylopilus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "porphyrellus",
+      "name": "Porphyrellus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "gyroporus",
+      "name": "Gyroporus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "gyrodon",
+      "name": "Gyrodon",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "chalciporus",
+      "name": "Chalciporus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "buchwaldoboletus",
+      "name": "Buchwaldoboletus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "polyporaceae",
+      "name": "Polyporaceae",
+      "rank": "family",
+      "status": "draft",
+      "qualifier": "s.l."
+    },
+    {
+      "id": "ramaria",
+      "name": "Ramaria",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "clavulina",
+      "name": "Clavulina",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "clavulinopsis",
+      "name": "Clavulinopsis",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "calocera",
+      "name": "Calocera",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "tremella",
+      "name": "Tremella",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "exidia",
+      "name": "Exidia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "geastrum",
+      "name": "Geastrum",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "astraeus",
+      "name": "Astraeus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "spathularia",
+      "name": "Spathularia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "geoglossum",
+      "name": "Geoglossum",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "clavariadelphus",
+      "name": "Clavariadelphus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "gomphus",
+      "name": "Gomphus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "clavaria",
+      "name": "Clavaria",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "auricularia",
+      "name": "Auricularia",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "ascomiceti",
+      "name": "Ascomiceti",
+      "rank": "other",
+      "status": "draft"
+    },
+    {
+      "id": "lycoperdaceae",
+      "name": "Lycoperdaceae",
+      "rank": "family",
+      "status": "draft"
+    },
+    {
+      "id": "scleroderma",
+      "name": "Scleroderma",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "pisolithus",
+      "name": "Pisolithus",
+      "rank": "genus",
+      "status": "draft"
+    },
+    {
+      "id": "phallales",
+      "name": "Phallales",
+      "rank": "order",
+      "status": "draft"
+    }
+  ],
+  "images": []
+}

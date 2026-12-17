@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "version": "0.3.0-draft",
+  "status": "draft",
+  "entries": [
+    {
+      "id": "lamelle",
+      "status": "draft",
+      "term": {
+        "it": "Lamelle",
+        "en": "Gills (lamellae)"
+      },
+      "related": [
+        "imenoforo",
+        "lamelle-libere",
+        "lamelle-decorrenti",
+        "lamelle-ceracee"
+      ],
+      "definition": {
+        "it": "Sottili lamine disposte a raggiera sotto il cappello, dal gambo verso il margine. Portano sulla loro superficie lo strato fertile che produce le spore.",
+        "en": "Thin blades arranged like the spokes of a wheel under the cap, running from the stem towards the margin. Their surface carries the fertile layer that produces the spores."
+      }
+    },
+    {
+      "id": "tubuli",
+      "status": "draft",
+      "term": {
+        "it": "Tubuli",
+        "en": "Tubes"
+      },
+      "related": [
+        "pori",
+        "imenoforo"
+      ],
+      "definition": {
+        "it": "Piccoli tubi affiancati sotto il cappello, al cui interno si formano le spore. Le loro aperture sono i pori.",
+        "en": "Small tubes packed side by side under the cap, inside which the spores form. Their openings are the pores."
+      }
+    },
+    {
+      "id": "pori",
+      "status": "draft",
+      "term": {
+        "it": "Pori",
+        "en": "Pores"
+      },
+      "related": [
+        "tubuli"
+      ],
+      "definition": {
+        "it": "Le aperture dei tubuli, visibili come piccoli fori sulla superficie inferiore del cappello.",
+        "en": "The openings of the tubes, seen as small holes on the underside of the cap."
+      }
+    },
+    {
+      "id": "aculei",
+      "status": "draft",
+      "term": {
+        "it": "Aculei",
+        "en": "Spines (teeth)"
+      },
+      "related": [
+        "imenoforo"
+      ],
+      "definition": {
+        "it": "Sporgenze a forma di piccole punte o denti, rivolte verso il basso, che portano lo strato fertile.",
+        "en": "Small spine- or tooth-like projections pointing downwards, which carry the fertile layer."
+      }
+    },
+    {
+      "id": "imenoforo",
+      "status": "draft",
+      "term": {
+        "it": "Imenoforo",
+        "en": "Hymenophore"
+      },
+      "related": [
+        "lamelle",
+        "tubuli",
+        "aculei",
+        "imenoforo-pliciforme",
+        "imenoforo-separabile"
+      ],
+      "definition": {
+        "it": "La parte dello sporoforo che porta lo strato fertile (imenio). Può essere formato, ad esempio, da lamelle, tubuli e pori, aculei o pieghe.",
+        "en": "The part of the fruiting body that carries the fertile layer (hymenium). It can be made, for example, of gills, tubes and pores, spines or folds."
+      }
+    },
+    {
+      "id": "sporoforo",
+      "status": "draft",
+      "term": {
+        "it": "Sporoforo",
+        "en": "Fruiting body (sporophore)"
+      },
+      "definition": {
+        "it": "Il corpo fruttifero del fungo, cioè la parte visibile che produce le spore (comunemente chiamata \"fungo\").",
+        "en": "The fruiting body of the fungus, i.e. the visible part that produces spores (commonly called \"mushroom\")."
+      }
+    },
+    {
+      "id": "carne-gessosa",
+      "status": "draft",
+      "term": {
+        "it": "Carne gessosa",
+        "en": "Chalky flesh"
+      },
+      "related": [
+        "carne-fibrosa"
+      ],
+      "definition": {
+        "it": "Carne che si spezza in modo netto, con frattura granulosa simile a quella di un gessetto, senza sfilacciarsi.",
+        "en": "Flesh that breaks cleanly, with a granular break similar to a piece of chalk, without tearing into fibres."
+      }
+    },
+    {
+      "id": "carne-fibrosa",
+      "status": "draft",
+      "term": {
+        "it": "Carne fibrosa",
+        "en": "Fibrous flesh"
+      },
+      "related": [
+        "carne-gessosa"
+      ],
+      "definition": {
+        "it": "Carne che, spezzata, si sfilaccia in fibre più o meno evidenti, soprattutto nel gambo.",
+        "en": "Flesh that, when broken, tears into more or less visible fibres, especially in the stem."
+      }
+    },
+    {
+      "id": "lattice",
+      "status": "draft",
+      "term": {
+        "it": "Lattice",
+        "en": "Latex (milk)"
+      },
+      "definition": {
+        "it": "Liquido, spesso lattiginoso ma talvolta colorato o acquoso, che fuoriesce dalla carne o dalle lamelle quando vengono spezzate o incise.",
+        "en": "A liquid, often milky but sometimes coloured or watery, that oozes from the flesh or gills when they are broken or cut."
+      }
+    },
+    {
+      "id": "sporata",
+      "status": "draft",
+      "term": {
+        "it": "Sporata (polvere sporale)",
+        "en": "Spore print"
+      },
+      "related": [
+        "lamelle"
+      ],
+      "definition": {
+        "it": "Il deposito di spore ottenuto lasciando il cappello appoggiato su una superficie per alcune ore. Il suo colore può essere diverso dal colore delle lamelle.",
+        "en": "The deposit of spores obtained by leaving the cap on a surface for a few hours. Its colour may differ from the colour of the gills."
+      }
+    },
+    {
+      "id": "lamelle-libere",
+      "status": "draft",
+      "term": {
+        "it": "Lamelle libere",
+        "en": "Free gills"
+      },
+      "related": [
+        "lamelle"
+      ],
+      "definition": {
+        "it": "Lamelle che non raggiungono il gambo e non vi sono attaccate.",
+        "en": "Gills that do not reach the stem and are not attached to it."
+      }
+    },
+    {
+      "id": "lamelle-decorrenti",
+      "status": "draft",
+      "term": {
+        "it": "Lamelle decorrenti",
+        "en": "Decurrent gills"
+      },
+      "related": [
+        "lamelle"
+      ],
+      "definition": {
+        "it": "Lamelle che si prolungano scendendo lungo il gambo.",
+        "en": "Gills that extend down the stem."
+      }
+    },
+    {
+      "id": "lamelle-ceracee",
+      "status": "draft",
+      "term": {
+        "it": "Lamelle ceracee",
+        "en": "Waxy gills"
+      },
+      "related": [
+        "lamelle"
+      ],
+      "definition": {
+        "it": "Lamelle spesse e spaziate dall'aspetto e dalla consistenza simili alla cera.",
+        "en": "Thick, widely spaced gills with a wax-like look and feel."
+      }
+    },
+    {
+      "id": "velo-generale",
+      "status": "draft",
+      "term": {
+        "it": "Velo generale",
+        "en": "Universal veil"
+      },
+      "related": [
+        "volva",
+        "velo-parziale"
+      ],
+      "definition": {
+        "it": "Membrana che nel fungo giovane avvolge l'intero sporoforo. Rompendosi può lasciare residui come la volva alla base del gambo o frammenti sul cappello.",
+        "en": "A membrane that wraps the whole fruiting body in a young mushroom. When it breaks it can leave remains such as a volva at the stem base or fragments on the cap."
+      }
+    },
+    {
+      "id": "velo-parziale",
+      "status": "draft",
+      "term": {
+        "it": "Velo parziale",
+        "en": "Partial veil"
+      },
+      "related": [
+        "anello",
+        "cortina"
+      ],
+      "definition": {
+        "it": "Membrana che nel fungo giovane collega il margine del cappello al gambo, proteggendo l'imenoforo. I suoi residui possono formare l'anello o la cortina.",
+        "en": "A membrane that in a young mushroom joins the cap margin to the stem, protecting the hymenophore. Its remains can form the ring or the cortina."
+      }
+    },
+    {
+      "id": "anello",
+      "status": "draft",
+      "term": {
+        "it": "Anello",
+        "en": "Ring (annulus)"
+      },
+      "related": [
+        "velo-parziale"
+      ],
+      "definition": {
+        "it": "Residuo del velo parziale che rimane attorno al gambo in forma di collare o membrana.",
+        "en": "A remnant of the partial veil left around the stem as a collar or membrane."
+      }
+    },
+    {
+      "id": "cortina",
+      "status": "draft",
+      "term": {
+        "it": "Cortina",
+        "en": "Cortina"
+      },
+      "related": [
+        "velo-parziale"
+      ],
+      "definition": {
+        "it": "Velo parziale dall'aspetto di una sottile ragnatela di fibre, tra margine del cappello e gambo; nell'adulto può lasciare solo tracce fibrillose.",
+        "en": "A cobweb-like partial veil of fine fibres between the cap margin and the stem; in mature specimens it may leave only fibrillose traces."
+      }
+    },
+    {
+      "id": "volva",
+      "status": "draft",
+      "term": {
+        "it": "Volva",
+        "en": "Volva"
+      },
+      "related": [
+        "velo-generale"
+      ],
+      "definition": {
+        "it": "Residuo del velo generale alla base del gambo, a forma di sacco o di bordi e anelli. Può restare nel terreno: per osservarla occorre esaminare la base del gambo.",
+        "en": "A remnant of the universal veil at the base of the stem, shaped like a sac or like rims and rings. It can stay in the soil: to see it, examine the stem base."
+      }
+    },
+    {
+      "id": "terricolo",
+      "status": "draft",
+      "term": {
+        "it": "Terricolo",
+        "en": "Terricolous"
+      },
+      "related": [
+        "lignicolo"
+      ],
+      "definition": {
+        "it": "Che cresce sul terreno.",
+        "en": "Growing on soil."
+      }
+    },
+    {
+      "id": "lignicolo",
+      "status": "draft",
+      "term": {
+        "it": "Lignicolo",
+        "en": "Lignicolous"
+      },
+      "related": [
+        "terricolo"
+      ],
+      "definition": {
+        "it": "Che cresce sul legno (tronchi, ceppaie, rami), vivo o morto. Il legno può anche essere interrato.",
+        "en": "Growing on wood (trunks, stumps, branches), living or dead. The wood can also be buried."
+      }
+    },
+    {
+      "id": "mitra",
+      "status": "draft",
+      "term": {
+        "it": "Mitra",
+        "en": "Mitre"
+      },
+      "definition": {
+        "it": "La parte superiore, simile a un cappello, di alcuni funghi senza lamelle; può essere, ad esempio, cerebriforme o formata da alveoli.",
+        "en": "The cap-like upper part of some fungi without gills; it can be, for example, brain-like or made of pits (honeycombed)."
+      }
+    },
+    {
+      "id": "gleba",
+      "status": "draft",
+      "term": {
+        "it": "Gleba",
+        "en": "Gleba"
+      },
+      "related": [
+        "peridio"
+      ],
+      "definition": {
+        "it": "La massa interna, fertile, dei funghi a forma chiusa (ad esempio globosi), dove si formano le spore.",
+        "en": "The fertile inner mass of closed (e.g. globose) fungi, where the spores form."
+      }
+    },
+    {
+      "id": "peridio",
+      "status": "draft",
+      "term": {
+        "it": "Peridio",
+        "en": "Peridium"
+      },
+      "related": [
+        "gleba"
+      ],
+      "definition": {
+        "it": "L'involucro esterno che racchiude la gleba nei funghi a forma chiusa; può essere formato da uno o più strati.",
+        "en": "The outer skin that encloses the gleba in closed fungi; it can have one or more layers."
+      }
+    },
+    {
+      "id": "omogeneo",
+      "status": "draft",
+      "term": {
+        "it": "Fungo omogeneo",
+        "en": "Homogeneous fungus"
+      },
+      "related": [
+        "eterogeneo"
+      ],
+      "definition": {
+        "it": "Fungo in cui la carne del cappello continua senza interruzione in quella del gambo: il gambo non si stacca facilmente dal cappello.",
+        "en": "A fungus whose cap flesh continues without a break into the stem flesh: the stem does not separate easily from the cap."
+      }
+    },
+    {
+      "id": "eterogeneo",
+      "status": "draft",
+      "term": {
+        "it": "Fungo eterogeneo",
+        "en": "Heterogeneous fungus"
+      },
+      "related": [
+        "omogeneo",
+        "lamelle-libere"
+      ],
+      "definition": {
+        "it": "Fungo in cui cappello e gambo hanno carne di struttura diversa: il gambo si stacca facilmente e in modo netto dal cappello.",
+        "en": "A fungus whose cap and stem have flesh of different structure: the stem separates easily and cleanly from the cap."
+      }
+    },
+    {
+      "id": "imenoforo-pliciforme",
+      "status": "draft",
+      "term": {
+        "it": "Imenoforo pliciforme",
+        "en": "Pliciform hymenophore"
+      },
+      "related": [
+        "imenoforo",
+        "lamelle"
+      ],
+      "definition": {
+        "it": "Imenoforo formato da pieghe o costolature basse, spesse, spesso ramificate e anastomizzate, che scendono lungo il gambo. Non sono vere lamelle.",
+        "en": "A hymenophore made of low, thick folds or ridges, often forked and interconnected, running down the stem. They are not true gills."
+      }
+    },
+    {
+      "id": "imenoforo-separabile",
+      "status": "draft",
+      "term": {
+        "it": "Imenoforo separabile",
+        "en": "Separable hymenophore"
+      },
+      "related": [
+        "imenoforo",
+        "tubuli"
+      ],
+      "definition": {
+        "it": "Imenoforo (ad esempio lo strato di tubuli) che si stacca facilmente e in modo netto dalla carne del cappello.",
+        "en": "A hymenophore (for example the layer of tubes) that peels away easily and cleanly from the cap flesh."
+      }
+    }
+  ]
+}
