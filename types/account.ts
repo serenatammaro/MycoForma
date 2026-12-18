@@ -1,8 +1,15 @@
+/**
+ * What a user may see. Draft keys (BOZZA) are for reviewers only.
+ * Roles are assigned by an admin on the server, never by the user.
+ */
+export type UserRole = 'user' | 'mycologist' | 'admin';
+
 export interface UserAccount {
   id: string;
   email: string;
   displayName: string;
   createdAt: string;
+  role: UserRole;
 }
 
 /** Feature flags unlocked by a plan. */

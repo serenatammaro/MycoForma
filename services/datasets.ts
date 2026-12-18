@@ -1,15 +1,18 @@
 /**
  * Registry of identification datasets bundled with the app, and the gate that
- * decides which of them may be enabled in a given build environment.
+ * decides which of them a user may open.
  *
- * Rule: in production ONLY datasets that pass `isProductionReady` (validated
- * status on every element, review record, rights verified) are offered.
- * Synthetic and draft datasets are available in development and preview builds
- * only, and the UI always labels them.
+ * Rule: datasets that pass `isProductionReady` (validated status on every
+ * element, review record, rights verified) are offered to everyone. Synthetic
+ * and draft datasets are offered only to reviewers (mycologists and admins,
+ * a role assigned on the server), and in development and preview builds. The UI
+ * always labels them.
  */
 import type { IdentificationKey, Glossary } from '../types/key';
 import { isProductionReady } from '../engine/validateKey';
 import { APP_ENV, type AppEnv } from './appEnv';
+import { canSeeDrafts } from './roles';
+import type { UserRole } from '../types/account';
 
 import demoKey from '../data/demo/demo-key.json';
 import draftKey from '../data/draft/diagrammi-p34-35.draft.json';
@@ -23,15 +26,15 @@ export const ALL_DATASETS: IdentificationKey[] = [
 
 export const GLOSSARY = glossaryData as Glossary;
 
-export function availableDatasets(datasets: IdentificationKey[], env: AppEnv): IdentificationKey[] {
-  if (env === 'production') return datasets.filter(isProductionReady);
-  return datasets;
+export function availableDatasets(
+  datasets: IdentificationKey[],
+  env: AppEnv,
+  role?: UserRole | null,
+): IdentificationKey[] {
+  if (env !== 'production' || canSeeDrafts(role)) return datasets;
+  return datasets.filter(isProductionReady);
 }
 
-export function getAvailableDatasets(): IdentificationKey[] {
-  return availableDatasets(ALL_DATASETS, APP_ENV);
-}
-
-export function findDataset(id: string): IdentificationKey | undefined {
-  return getAvailableDatasets().find((d) => d.id === id);
+export function getAvailableDatasets(role?: UserRole | null): IdentificationKey[] {
+  return availableDatasets(ALL_DATASETS, APP_ENV, role);
 }

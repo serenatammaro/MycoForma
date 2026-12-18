@@ -4,10 +4,11 @@
 
 | Piece | Implementation | Production |
 |---|---|---|
-| Auth | `createLocalAuthProvider` (`services/auth.ts`): accounts on the device, salted SHA-256, no server, no password recovery | **disabled** |
+| Auth | `createSupabaseAuthProvider` (`services/supabase.ts`) when `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are set; otherwise `createLocalAuthProvider` (`services/auth.ts`, device only, development) | Supabase: **enabled**; local: disabled |
+| Roles | `profiles.role` on the server: `user`, `mycologist`, `admin`; assigned by admins (Account → Manage users, RPC `set_user_role`) | enabled |
 | Billing | `createSimulatedSubscriptionProvider` (`services/subscriptions.ts`): flips a local flag, **never charges** | **disabled** |
 | Plans | `services/plans.ts`: `guest`, `free`, `plus` | ready |
-| History | `services/historyStore.ts`: per user, on the device | ready (local) |
+| History | table `history_entries` (Supabase, row-level security: own rows only); on the device for local accounts | ready |
 
 Wiring happens in one place: `hooks/AccountProvider.tsx`.
 
@@ -22,7 +23,15 @@ Wiring happens in one place: `hooks/AccountProvider.tsx`.
 Rule: identification, glossary and safety information are in **every** plan.
 Prices are not hardcoded; they come from the store at runtime.
 
-## Plugging in a real auth backend
+## Roles and draft content
+
+`services/datasets.ts` → `availableDatasets(datasets, env, role)`: in production
+only validated keys are offered, except to `mycologist` and `admin`, who also see
+draft keys (labelled BOZZA). Development and preview builds show everything.
+The schema, access rules, account deletion (`delete_my_account`) and the
+first-admin step are in `supabase/migrations/001_accounts_roles_history.sql`.
+
+## Plugging in another auth backend
 
 Implement `AuthProvider` (`getCurrentUser`, `signUp`, `signIn`, `signOut`) with
 the chosen service (e.g. Supabase Auth, Firebase Auth, Clerk) and replace

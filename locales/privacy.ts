@@ -2,8 +2,8 @@ import type { Locale } from './index';
 
 /**
  * Privacy policy shown in the app (/privacy) and used for the store listings.
- * It describes the current app: everything stays on the device. Update it
- * before connecting a real account or payment provider.
+ * Online accounts are on Supabase (server in the EU); no payments yet.
+ * Update it before adding payments or any other service.
  */
 export const PRIVACY_CONTACT = ''; // TODO: contact email for privacy requests, required by the stores
 export const PRIVACY_UPDATED = '2026-12-17';
@@ -21,29 +21,41 @@ export const PRIVACY_POLICY: Record<Locale, { title: string; updated: string; se
       {
         title: 'In breve',
         body: [
-          'MycoForma non raccoglie dati personali e non li invia a nessun server. Tutto ciò che inserisci resta su questo dispositivo.',
+          "MycoForma si usa anche senza account: in quel caso nessun dato personale lascia il dispositivo.",
+          "Se crei un account, salviamo solo ciò che serve a farlo funzionare: email, nome, ruolo e lo storico dei tuoi riconoscimenti.",
         ],
       },
       {
-        title: 'Cosa resta sul dispositivo',
+        title: 'Dati dell\'account (facoltativo)',
         body: [
-          'Le risposte del riconoscimento in corso e la lingua scelta.',
-          "Se crei un account (facoltativo): nome, email e password. La password è salvata solo in forma cifrata (hash) e non è mai leggibile, nemmeno da noi.",
-          'Lo storico dei riconoscimenti e le note che aggiungi, se hai un account.',
-          'Questi dati non lasciano il dispositivo: non abbiamo un server e non possiamo vederli.',
+          'Email e password per accedere. La password è gestita dal servizio di autenticazione in forma cifrata: nessuno può leggerla.',
+          'Il nome che scegli e il ruolo (utente, micologo o admin). Il ruolo lo assegna un amministratore e decide se vedi le chiavi in bozza.',
+          'Lo storico dei riconoscimenti conclusi: caratteri osservati, gruppi compatibili, data e le note che aggiungi.',
         ],
+      },
+      {
+        title: 'Dove sono i dati e chi li vede',
+        body: [
+          "I dati dell'account sono conservati su Supabase, il fornitore del database e degli accessi, su server nell'Unione Europea.",
+          "Solo tu vedi il tuo storico. Gli amministratori di MycoForma vedono nome, email e ruolo degli utenti per assegnare i ruoli.",
+          'Non vendiamo né condividiamo i dati con altri, e non li usiamo per pubblicità.',
+        ],
+      },
+      {
+        title: 'Cosa resta solo sul dispositivo',
+        body: ['Le risposte del riconoscimento in corso e la lingua scelta.'],
       },
       {
         title: 'Cosa non usiamo',
         body: [
           'Niente posizione GPS, fotocamera, foto, contatti o microfono.',
-          'Niente pubblicità, statistiche di utilizzo o tracciamento, e nessun servizio di terze parti che riceva i tuoi dati.',
+          'Niente pubblicità, statistiche di utilizzo o tracciamento.',
         ],
       },
       {
         title: 'Cancellare i dati',
         body: [
-          "Account → Elimina account cancella l'account, lo storico e il piano. Disinstallando l'app si cancella tutto ciò che contiene.",
+          "Account → Elimina account cancella subito dal server l'account, il profilo e lo storico. Puoi anche cancellare singole voci dello storico.",
         ],
       },
       {
@@ -52,9 +64,7 @@ export const PRIVACY_POLICY: Record<Locale, { title: string; updated: string; se
       },
       {
         title: 'Modifiche',
-        body: [
-          "Se in futuro l'app userà account online o pagamenti, questa informativa sarà aggiornata prima che cambi qualcosa per te.",
-        ],
+        body: ["Se l'app userà nuovi servizi o pagamenti, questa informativa sarà aggiornata prima."],
       },
     ],
   },
@@ -64,27 +74,38 @@ export const PRIVACY_POLICY: Record<Locale, { title: string; updated: string; se
     sections: [
       {
         title: 'In short',
-        body: ['MycoForma does not collect personal data and sends nothing to any server. Everything you enter stays on this device.'],
+        body: [
+          'MycoForma works without an account: then no personal data leaves the device.',
+          'If you create an account, we keep only what it needs to work: email, name, role and your identification history.',
+        ],
       },
       {
-        title: 'What stays on the device',
+        title: 'Account data (optional)',
         body: [
-          'The answers of the identification in progress and the language you chose.',
-          'If you create an account (optional): name, email and password. The password is stored only in hashed form and can never be read, not even by us.',
-          'Your identification history and the notes you add, if you have an account.',
-          'This data never leaves the device: we have no server and cannot see it.',
+          'Email and password to sign in. The password is handled by the sign-in service in hashed form: nobody can read it.',
+          'The name you choose and your role (user, mycologist or admin). An administrator assigns the role, which decides whether you see the draft keys.',
+          'The history of finished identifications: observed features, compatible groups, date and the notes you add.',
         ],
+      },
+      {
+        title: 'Where the data is and who sees it',
+        body: [
+          'Account data is stored on Supabase, the database and sign-in provider, on servers in the European Union.',
+          'Only you see your history. MycoForma administrators see users\' name, email and role in order to assign roles.',
+          'We do not sell or share the data with anyone, and do not use it for advertising.',
+        ],
+      },
+      {
+        title: 'What stays on the device only',
+        body: ['The answers of the identification in progress and the language you chose.'],
       },
       {
         title: 'What we do not use',
-        body: [
-          'No GPS location, camera, photos, contacts or microphone.',
-          'No advertising, usage analytics or tracking, and no third-party service receives your data.',
-        ],
+        body: ['No GPS location, camera, photos, contacts or microphone.', 'No advertising, usage analytics or tracking.'],
       },
       {
         title: 'Deleting your data',
-        body: ['Account → Delete account deletes the account, its history and its plan. Uninstalling the app deletes everything it holds.'],
+        body: ['Account → Delete account immediately deletes the account, profile and history from the server. You can also delete single history entries.'],
       },
       {
         title: 'Purchases',
@@ -92,7 +113,7 @@ export const PRIVACY_POLICY: Record<Locale, { title: string; updated: string; se
       },
       {
         title: 'Changes',
-        body: ['If the app later uses online accounts or payments, this policy will be updated before anything changes for you.'],
+        body: ['If the app adds new services or payments, this policy will be updated first.'],
       },
     ],
   },

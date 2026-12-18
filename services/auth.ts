@@ -14,7 +14,18 @@ import { readJson, type KeyValueStore } from './storage';
 
 export class AuthError extends Error {
   constructor(
-    public code: 'INVALID_EMAIL' | 'WEAK_PASSWORD' | 'EMAIL_IN_USE' | 'INVALID_CREDENTIALS' | 'DISABLED',
+    public code:
+      | 'INVALID_EMAIL'
+      | 'WEAK_PASSWORD'
+      | 'EMAIL_IN_USE'
+      | 'INVALID_CREDENTIALS'
+      | 'DISABLED'
+      | 'CONFIRM_EMAIL'
+      | 'EMAIL_NOT_CONFIRMED'
+      | 'NETWORK'
+      | 'RATE_LIMIT'
+      | 'NOT_ALLOWED'
+      | 'UNKNOWN',
     message: string,
   ) {
     super(message);
@@ -64,7 +75,7 @@ function randomId() {
 
 export function createLocalAuthProvider(store: KeyValueStore, hash: Hasher): AuthProvider {
   const users = async () => (await readJson<StoredUser[]>(store, USERS_KEY)) ?? [];
-  const publicUser = ({ salt: _s, passwordHash: _h, ...u }: StoredUser): UserAccount => u;
+  const publicUser = ({ salt: _s, passwordHash: _h, ...u }: StoredUser): UserAccount => ({ ...u, role: u.role ?? 'user' });
 
   return {
     name: 'local-dev',
@@ -88,6 +99,7 @@ export function createLocalAuthProvider(store: KeyValueStore, hash: Hasher): Aut
         email: e,
         displayName: displayName.trim() || e.split('@')[0],
         createdAt: new Date().toISOString(),
+        role: 'user',
         salt,
         passwordHash: await hash(salt + password),
       };

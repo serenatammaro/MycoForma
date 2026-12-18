@@ -4,12 +4,11 @@ import type { IdentificationSession } from '../types/session';
 import * as engine from '../engine';
 import { getAvailableDatasets } from '../services/datasets';
 import { createSessionStore } from '../services/sessionStore';
-import { createHistoryStore, buildHistoryEntry } from '../services/historyStore';
+import { buildHistoryEntry } from '../services/historyStore';
 import { deviceStorage } from '../services/storage';
 import { useAccount } from './AccountProvider';
 
 const sessionStore = createSessionStore(deviceStorage);
-export const historyStore = createHistoryStore(deviceStorage);
 
 interface IdentificationContextValue {
   ready: boolean;
@@ -33,8 +32,10 @@ interface IdentificationContextValue {
 const Ctx = createContext<IdentificationContextValue | null>(null);
 
 export function IdentificationProvider({ children }: { children: React.ReactNode }) {
-  const datasets = useMemo(getAvailableDatasets, []);
-  const { user, entitlements } = useAccount();
+  const { user, entitlements, historyStore, ready: accountReady } = useAccount();
+  // Draft keys only for reviewers (role assigned by an admin), see services/datasets.ts.
+  const role = user?.role ?? null;
+  const datasets = useMemo(() => getAvailableDatasets(role), [role]);
   const [ready, setReady] = useState(false);
   const [dataset, setDataset] = useState<IdentificationKey | null>(null);
   const [session, setSession] = useState<IdentificationSession | null>(null);
@@ -43,6 +44,7 @@ export function IdentificationProvider({ children }: { children: React.ReactNode
 
   // Resume the stored session, if it still matches an available dataset version.
   useEffect(() => {
+    if (!accountReady) return;
     (async () => {
       const raw = await sessionStore.loadRaw();
       const ds = raw ? datasets.find((d) => d.id === raw.datasetId) : undefined;
@@ -57,7 +59,7 @@ export function IdentificationProvider({ children }: { children: React.ReactNode
       }
       setReady(true);
     })();
-  }, [datasets]);
+  }, [datasets, accountReady]);
 
   const update = useCallback((s: IdentificationSession | null) => {
     setSession(s);
@@ -88,8 +90,11 @@ export function IdentificationProvider({ children }: { children: React.ReactNode
     if (!user || !entitlements.has('history')) return;
     const entry = buildHistoryEntry(dataset, session);
     if (!entry) return;
-    historyStore.add(user.id, entry).then(() => setSavedToHistory(true));
-  }, [dataset, session, position, user, entitlements]);
+    historyStore
+      .add(user.id, entry)
+      .then(() => setSavedToHistory(true))
+      .catch(() => setSavedToHistory(false));
+  }, [dataset, session, position, user, entitlements, historyStore]);
 
   const value = useMemo<IdentificationContextValue>(
     () => ({

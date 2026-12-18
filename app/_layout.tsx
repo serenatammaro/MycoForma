@@ -78,6 +78,7 @@ function AppShell() {
             <Stack.Screen name="account" options={{ title: t.account }} />
             <Stack.Screen name="history" options={{ title: t.history }} />
             <Stack.Screen name="plans" options={{ title: t.plans }} />
+            <Stack.Screen name="admin" options={{ title: t.adminTitle }} />
             <Stack.Screen name="privacy" options={{ title: t.privacyPolicy }} />
           </Stack>
           <DisclaimerGate />

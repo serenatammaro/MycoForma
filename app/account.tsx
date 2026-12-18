@@ -5,6 +5,7 @@ import { AppButton, Body, Card, Heading, Screen, Title } from '../components/ui'
 import { useAccount } from '../hooks/AccountProvider';
 import { useI18n } from '../hooks/useI18n';
 import { getPlan } from '../services/plans';
+import { canSeeDrafts, isAdmin } from '../services/roles';
 import { radius, spacing, TOUCH, usePalette } from '../theme/colors';
 
 function Field(props: React.ComponentProps<typeof TextInput> & { label: string }) {
@@ -34,6 +35,7 @@ export default function AccountScreen() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -56,7 +58,11 @@ export default function AccountScreen() {
         <Card tone="alt">
           <Body muted>{t.currentPlan}</Body>
           <Body style={{ fontWeight: '700' }}>{l(getPlan(a.planId).name)}</Body>
+          <Body muted>{t.yourRole}</Body>
+          <Body style={{ fontWeight: '700' }}>{t.roleNames[a.user.role] ?? a.user.role}</Body>
         </Card>
+        {canSeeDrafts(a.user.role) ? <Body muted>{t.reviewerNotice}</Body> : null}
+        {isAdmin(a.user.role) && a.admin ? <AppButton label={t.adminTitle} onPress={() => router.push('/admin')} /> : null}
         <AppButton label={t.history} onPress={() => router.push('/history')} />
         <AppButton variant="secondary" label={t.plans} onPress={() => router.push('/plans')} />
         <AppButton variant="ghost" label={t.signOut} onPress={a.signOut} />
@@ -76,12 +82,18 @@ export default function AccountScreen() {
 
   const submit = async () => {
     setError(null);
+    setNotice(null);
     setBusy(true);
     try {
       if (mode === 'signIn') await a.signIn(email, password);
       else await a.signUp(email, password, name);
     } catch (e) {
       const code = (e as { code?: string }).code;
+      if (code === 'CONFIRM_EMAIL') {
+        setNotice(t.confirmEmailSent);
+        setMode('signIn');
+        return;
+      }
       setError((code && t.authErrors[code]) || (e instanceof Error ? e.message : String(e)));
     } finally {
       setBusy(false);
@@ -103,6 +115,11 @@ export default function AccountScreen() {
         autoComplete={mode === 'signIn' ? 'current-password' : 'new-password'}
         textContentType={mode === 'signIn' ? 'password' : 'newPassword'}
       />
+      {notice ? (
+        <Card tone="alt">
+          <Body accessibilityLiveRegion="polite">{notice}</Body>
+        </Card>
+      ) : null}
       {error ? (
         <Body accessibilityLiveRegion="polite" style={{ color: c.draftText }}>
           {error}

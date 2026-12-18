@@ -72,6 +72,14 @@ export const it = {
   noAccount: 'Non hai un account? Registrati',
   accountOptional: "L'account è facoltativo: tutta la chiave e il glossario restano disponibili senza registrazione.",
   accountsUnavailable: 'La registrazione non è ancora disponibile in questa versione.',
+  roleNames: { user: 'Utente', mycologist: 'Micologo', admin: 'Admin' } as Record<string, string>,
+  yourRole: 'Ruolo',
+  reviewerNotice: 'Come revisore vedi anche le chiavi in BOZZA, non ancora validate.',
+  adminTitle: 'Gestione utenti',
+  adminIntro: 'Scegli il ruolo di ogni utente. Micologi e admin vedono le chiavi in BOZZA; gli utenti vedono solo i contenuti validati.',
+  adminSearch: 'Cerca per nome o email',
+  adminEmpty: 'Nessun utente trovato.',
+  confirmEmailSent: "Ti abbiamo mandato un'email: apri il link per confermare l'indirizzo, poi accedi.",
   devAuthNotice: 'Modalità sviluppo: gli account sono salvati solo su questo dispositivo.',
   signedInAs: (name: string) => `Accesso effettuato come ${name}`,
   history: 'Il mio storico',
@@ -100,6 +108,12 @@ export const it = {
     EMAIL_IN_USE: 'Esiste già un account con questa email.',
     INVALID_CREDENTIALS: 'Email o password non corretti.',
     DISABLED: 'Accesso non disponibile.',
+    CONFIRM_EMAIL: "Ti abbiamo mandato un'email: apri il link per confermare l'indirizzo, poi accedi.",
+    EMAIL_NOT_CONFIRMED: "Devi prima confermare l'email: controlla la posta.",
+    NETWORK: 'Connessione assente o server non raggiungibile.',
+    RATE_LIMIT: 'Troppi tentativi, riprova tra qualche minuto.',
+    NOT_ALLOWED: 'Non hai i permessi per questa operazione.',
+    UNKNOWN: 'Qualcosa è andato storto. Riprova.',
   } as Record<string, string>,
   // Info screen
   infoPurposeTitle: 'A cosa serve',
@@ -120,7 +134,7 @@ export const it = {
   infoPrivacyTitle: 'Privacy',
   privacyPolicy: 'Informativa sulla privacy',
   infoPrivacy:
-    'Nessuna registrazione richiesta. Senza account, la sessione in corso è salvata solo su questo dispositivo. Nessuna posizione GPS, foto o dato viene inviato a server.',
+    'Nessuna registrazione richiesta. Senza account nessun dato lascia il dispositivo. Con un account, email, nome, ruolo e storico sono salvati sul server. Niente GPS, foto o pubblicità.',
 };
 
 type Widen<T> = { [K in keyof T]: T[K] extends string ? string : T[K] extends readonly string[] ? string[] : T[K] };

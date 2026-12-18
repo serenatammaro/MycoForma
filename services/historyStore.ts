@@ -5,8 +5,8 @@
  * compatible. It is never an "identification" of a species: wording in the UI
  * must keep saying "gruppi compatibili".
  *
- * Stored on the device per user id. When a real backend is configured, this is
- * the data to sync.
+ * Stored on the device per user id (local accounts, `createHistoryStore`) or in
+ * the server table history_entries (online accounts, see services/supabase.ts).
  */
 import type { IdentificationKey, LocalizedText } from '../types/key';
 import type { IdentificationSession } from '../types/session';
@@ -69,7 +69,17 @@ export function buildHistoryEntry(k: IdentificationKey, session: IdentificationS
   };
 }
 
-export function createHistoryStore(store: KeyValueStore) {
+/** Where a user's history lives: on the device (local accounts) or on the server (online accounts). */
+export interface HistoryStore {
+  /** Newest first. */
+  list(userId: string): Promise<HistoryEntry[]>;
+  add(userId: string, entry: HistoryEntry): Promise<HistoryEntry[]>;
+  updateNote(userId: string, entryId: string, note: string): Promise<HistoryEntry[]>;
+  remove(userId: string, entryId: string): Promise<HistoryEntry[]>;
+  clear(userId: string): Promise<void>;
+}
+
+export function createHistoryStore(store: KeyValueStore): HistoryStore {
   const list = async (userId: string) => (await readJson<HistoryEntry[]>(store, key(userId))) ?? [];
   const write = (userId: string, entries: HistoryEntry[]) =>
     store.setItem(key(userId), JSON.stringify(entries.slice(0, HISTORY_LIMIT)));
@@ -102,4 +112,3 @@ export function createHistoryStore(store: KeyValueStore) {
   };
 }
 
-export type HistoryStore = ReturnType<typeof createHistoryStore>;

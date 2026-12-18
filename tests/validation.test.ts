@@ -110,8 +110,15 @@ describe('prevention of unvalidated content in production', () => {
     for (const d of ALL_DATASETS) expect(isProductionReady(d)).toBe(false);
   });
 
-  it('production exposes no draft or synthetic dataset', () => {
+  it('production exposes no draft or synthetic dataset to guests and users', () => {
     expect(availableDatasets(ALL_DATASETS, 'production')).toEqual([]);
+    expect(availableDatasets(ALL_DATASETS, 'production', null)).toEqual([]);
+    expect(availableDatasets(ALL_DATASETS, 'production', 'user')).toEqual([]);
+  });
+
+  it('production exposes draft datasets to mycologists and admins (reviewers)', () => {
+    expect(availableDatasets(ALL_DATASETS, 'production', 'mycologist')).toHaveLength(ALL_DATASETS.length);
+    expect(availableDatasets(ALL_DATASETS, 'production', 'admin')).toHaveLength(ALL_DATASETS.length);
   });
 
   it('development and preview expose draft/synthetic datasets (labelled in UI)', () => {

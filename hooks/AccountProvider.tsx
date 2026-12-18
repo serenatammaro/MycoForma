@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { AppState, Platform } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { Entitlement, PlanId, SubscriptionState, UserAccount } from '../types/account';
 import { APP_ENV, STORE_BUILD } from '../services/appEnv';
@@ -10,16 +11,39 @@ import {
 } from '../services/subscriptions';
 import { currentPlanId, entitlementsFor } from '../services/plans';
 import { deviceStorage } from '../services/storage';
-import { createHistoryStore } from '../services/historyStore';
+import { createHistoryStore, type HistoryStore } from '../services/historyStore';
+import {
+  createRemoteHistoryStore,
+  createSupabase,
+  createSupabaseAdminService,
+  createSupabaseAuthProvider,
+  isSupabaseConfigured,
+  readSupabaseConfig,
+  type AdminService,
+} from '../services/supabase';
 
 /**
- * Wire real providers here once chosen (see docs/ACCOUNTS_AND_SUBSCRIPTIONS.md).
- * The local providers are automatically disabled in production builds.
+ * Online accounts (Supabase) when the project is configured, otherwise the
+ * local development accounts, which are switched off in production builds.
+ * See docs/ACCOUNTS_AND_SUBSCRIPTIONS.md.
  */
-const authProvider: AuthProvider = createLocalAuthProvider(deviceStorage, (s) =>
-  Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, s),
-);
+const supabaseConfig = readSupabaseConfig();
+const supabase = isSupabaseConfigured(supabaseConfig) ? createSupabase(supabaseConfig, deviceStorage) : null;
+
+const authProvider: AuthProvider = supabase
+  ? createSupabaseAuthProvider(supabase)
+  : createLocalAuthProvider(deviceStorage, (s) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, s));
+const historyStore: HistoryStore = supabase ? createRemoteHistoryStore(supabase) : createHistoryStore(deviceStorage);
+const adminService: AdminService | null = supabase ? createSupabaseAdminService(supabase) : null;
 const subscriptionProvider: SubscriptionProvider = createSimulatedSubscriptionProvider(deviceStorage);
+
+// Supabase advises refreshing the session only while the app is in the foreground.
+if (supabase && Platform.OS !== 'web') {
+  AppState.addEventListener('change', (state) => {
+    if (state === 'active') supabase.auth.startAutoRefresh();
+    else supabase.auth.stopAutoRefresh();
+  });
+}
 
 interface AccountContextValue {
   ready: boolean;
@@ -30,10 +54,16 @@ interface AccountContextValue {
   canUseAccounts: boolean;
   canPurchase: boolean;
   isDevProvider: boolean;
+  /** History of the signed-in user (online or on this device, depending on the account type). */
+  historyStore: HistoryStore;
+  /** Role management, for admins of online accounts. */
+  admin: AdminService | null;
+  /** Reloads the account, e.g. to pick up a role assigned by an admin. */
+  refresh(): Promise<void>;
   signIn(email: string, password: string): Promise<void>;
   signUp(email: string, password: string, displayName: string): Promise<void>;
   signOut(): Promise<void>;
-  /** Deletes the account, its history and its (simulated) subscription from this device. */
+  /** Deletes the account, its history and its (simulated) subscription. */
   deleteAccount(): Promise<void>;
   purchase(plan: 'plus', period: 'monthly' | 'yearly'): Promise<void>;
   restorePurchases(): Promise<void>;
@@ -54,14 +84,24 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
     [canPurchase],
   );
 
-  useEffect(() => {
-    (async () => {
-      const u = canUseAccounts ? await authProvider.getCurrentUser() : null;
-      setUser(u);
-      await loadSubscription(u);
-      setReady(true);
-    })();
+  const refresh = useCallback(async () => {
+    const u = canUseAccounts ? await authProvider.getCurrentUser().catch(() => null) : null;
+    setUser(u);
+    await loadSubscription(u);
   }, [canUseAccounts, loadSubscription]);
+
+  useEffect(() => {
+    refresh().finally(() => setReady(true));
+  }, [refresh]);
+
+  // Pick up a role change when the app comes back to the foreground.
+  useEffect(() => {
+    if (!supabase) return;
+    const sub = AppState.addEventListener('change', (s) => {
+      if (s === 'active') refresh();
+    });
+    return () => sub.remove();
+  }, [refresh]);
 
   const value = useMemo<AccountContextValue>(
     () => ({
@@ -73,6 +113,9 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       canUseAccounts,
       canPurchase,
       isDevProvider: authProvider.name === 'local-dev',
+      historyStore,
+      admin: adminService,
+      refresh,
       async signIn(email, password) {
         const u = await authProvider.signIn({ email, password });
         setUser(u);
@@ -90,7 +133,8 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       },
       async deleteAccount() {
         if (!user) return;
-        await createHistoryStore(deviceStorage).clear(user.id);
+        // Online accounts: the server deletes the history together with the account.
+        if (!supabase) await historyStore.clear(user.id);
         await subscriptionProvider.cancel(user.id).catch(() => {});
         await authProvider.deleteAccount();
         setUser(null);
@@ -110,7 +154,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         setSubscription(null);
       },
     }),
-    [ready, user, subscription, canUseAccounts, canPurchase, loadSubscription],
+    [ready, user, subscription, canUseAccounts, canPurchase, loadSubscription, refresh],
   );
 
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;

@@ -1,26 +1,48 @@
-# MycoForma sugli store: versione di prova per i micologi
+# MycoForma sugli store: test con micologi e partecipanti
 
-Obiettivo: far provare l'app ai micologi **prima** di qualsiasi uscita pubblica,
-con la chiave dei diagrammi p. 34–35 visibile anche se è ancora una bozza.
+Obiettivo: far provare l'app a micologi e altri partecipanti prima dell'uscita
+pubblica. Solo i micologi vedono la chiave dei diagrammi p. 34–35, ancora in bozza.
 
-## Quale build usare
+## Una sola app, contenuti diversi per ruolo
 
-| Profilo EAS | Per chi | Chiave dei diagrammi (bozza) | Acquisti simulati |
-|---|---|---|---|
-| `store-test` | Micologi: Google Play **test interno** e Apple **TestFlight** | **Sì**, con l'etichetta BOZZA | No |
-| `production` | Uscita pubblica, solo a contenuti validati | No: le bozze sono escluse | No |
-| `preview` | APK da installare a mano su Android (senza store) | Sì | Sì (simulati) |
+C'è **una sola build** (profilo EAS `production`) per tutti i partecipanti. Cosa si
+vede dipende dal ruolo dell'account, assegnato da un admin:
 
-Una build `store-test` **non va mai promossa a produzione**. Per l'uscita pubblica
-serve una build `production` fatta dopo la validazione dei micologi.
+| Ruolo | Chi | Vede la chiave dei diagrammi (BOZZA) |
+|---|---|---|
+| nessun account / Utente | partecipanti, pubblico | No: solo contenuti validati |
+| Micologo | i revisori | Sì, con l'etichetta BOZZA |
+| Admin | tu | Sì, e in Account → Gestione utenti assegna i ruoli |
+
+Il ruolo è salvato sul server (Supabase) e lo può cambiare solo un admin: un
+utente non può darselo da solo. Quando l'admin cambia un ruolo, la persona lo
+vede alla riapertura dell'app.
+
+Finché nessuna chiave è validata, chi non è micologo vede la schermata iniziale
+senza chiavi: va bene per i test, non per l'uscita pubblica.
 
 ```bash
-npx eas-cli build --profile store-test --platform android
-npx eas-cli build --profile store-test --platform ios
+npx eas-cli build --profile production --platform android
+npx eas-cli build --profile production --platform ios
 ```
 
-Su iOS la prima volta il terminale chiede l'Apple ID: lo scrivi tu. Avvialo con
-`EXPO_NO_KEYCHAIN=1` davanti al comando, come per MambApp.
+Su iOS, se il terminale chiede l'Apple ID, lo scrivi tu (avvia il comando con
+`EXPO_NO_KEYCHAIN=1` davanti, come per MambApp).
+
+## Supabase (account e ruoli)
+
+1. Su https://supabase.com crea un progetto "mycoforma", regione **Europa**
+   (es. Frankfurt). La password del database la scegli tu e non serve all'app.
+2. SQL Editor → incolla `supabase/migrations/001_accounts_roles_history.sql` → Run.
+3. Project Settings → API: copia **Project URL** e **Publishable key** in
+   `eas.json` (profilo `production`, variabili `EXPO_PUBLIC_SUPABASE_URL` e
+   `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). Sono valori pubblici.
+4. Registrati nell'app con la tua email, poi nel SQL Editor:
+   `update public.profiles set role = 'admin' where email = 'la-tua-email';`
+5. Authentication → Sign In / Providers → Email: con "Confirm email" attivo chi
+   si registra deve aprire il link nella mail prima di accedere. Il servizio email
+   gratuito di Supabase manda poche email all'ora: per molti tester conviene un
+   SMTP proprio (come per MambApp) o disattivare la conferma durante i test.
 
 ## Google Play: test interno (il più veloce)
 
@@ -37,9 +59,13 @@ non ha la regola dei 12 tester per 14 giorni (quella vale solo per andare in pro
 Prima della release la Console chiede di compilare la sezione **Contenuti dell'app**:
 
 - **Norme sulla privacy**: l'indirizzo dell'informativa (vedi sotto).
-- **Sicurezza dei dati**: "L'app non raccoglie né condivide dati" (tutto resta
-  sul dispositivo; i dati salvati solo in locale non contano come raccolti).
-- **Accesso all'app**: tutte le funzioni sono accessibili senza account.
+- **Sicurezza dei dati**: raccoglie *Email*, *Nome* e *Altri contenuti generati
+  dall'utente* (storico e note), per "Gestione dell'account" e "Funzionalità
+  dell'app"; non condivisi; crittografati in transito; l'utente può chiederne
+  l'eliminazione (dall'app: Account → Elimina account). Account facoltativo.
+- **Accesso all'app**: le funzioni pubbliche sono accessibili senza account. Per
+  la revisione dai a Google un account con ruolo Micologo, così vede anche la
+  chiave in bozza.
 - **Annunci**: nessuno. **Pubblico di destinazione**: 18+ (o 13+), non per bambini.
 - **Classificazione dei contenuti**: categoria "Riferimento, notizie o istruzione";
   nessun contenuto sensibile.
@@ -49,18 +75,19 @@ Prima della release la Console chiede di compilare la sezione **Contenuti dell'a
 1. App Store Connect → App → **+ Nuova app**: iOS, nome "MycoForma", lingua
    principale Italiano, bundle ID `com.mycoforma.app` (lo registra EAS alla prima
    build), SKU `mycoforma`.
-2. Carica la build: `npx eas-cli submit --profile store-test --platform ios`
+2. Carica la build: `npx eas-cli submit --profile production --platform ios`
    (oppure la carica EAS a fine build, se lo scegli quando te lo chiede).
 3. TestFlight → **Test esterni** → nuovo gruppo "Micologi" → aggiungi la build.
    La prima build esterna passa una breve revisione Apple (di solito un giorno).
 4. Attiva il **link pubblico** del gruppo e mandalo ai micologi: installano
    l'app TestFlight e poi MycoForma. Funziona con qualsiasi email.
 
-Per i test esterni Apple chiede: descrizione della beta, email per i commenti e
-l'indirizzo dell'informativa sulla privacy.
+Per i test esterni Apple chiede: descrizione della beta, email per i commenti,
+l'indirizzo dell'informativa sulla privacy e un **account di prova** per il
+revisore (dagli il ruolo Micologo).
 
 **Testo suggerito per "Cosa testare":**
-> Versione di prova per micologi. Seguite la chiave "Diagrammi p. 34–35 (BOZZA)":
+> Versione di prova. I micologi, dopo che l'admin ha assegnato loro il ruolo, vedono la chiave "Diagrammi p. 34–35 (BOZZA)":
 > controllate domande, risposte, glossario e gruppi finali. Segnalate errori e
 > proposte indicando la domanda e la risposta scelta. Non è una versione per il
 > pubblico e non dà indicazioni sulla commestibilità.
@@ -82,7 +109,7 @@ gli store la richiedono.
 
 - Validazione dei micologi della chiave e del glossario (stato `validated`).
 - Revisione delle traduzioni inglesi e dell'avviso di sicurezza.
-- Account online reali e pagamenti con gli acquisti degli store: oggi gli account
-  sono solo sul dispositivo e i piani a pagamento sono disattivati nelle build per
-  gli store.
+- Pagamenti con gli acquisti degli store: oggi i piani a pagamento sono
+  disattivati nelle build per gli store.
+- Recupero password dimenticata (oggi manca).
 - Screenshot e testi della scheda dello store.

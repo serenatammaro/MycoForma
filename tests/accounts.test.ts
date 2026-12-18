@@ -10,7 +10,7 @@ import { makeKey } from './fixtures';
 import type { UserAccount } from '../types/account';
 
 const sha = async (s: string) => createHash('sha256').update(s).digest('hex');
-const user: UserAccount = { id: 'u1', email: 'a@b.it', displayName: 'A', createdAt: '2026-01-01' };
+const user: UserAccount = { id: 'u1', email: 'a@b.it', displayName: 'A', createdAt: '2026-01-01', role: 'user' };
 
 describe('optional accounts (local dev provider)', () => {
   it('signs up, persists the session, signs out and back in', async () => {

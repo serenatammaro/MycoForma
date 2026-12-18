@@ -3,7 +3,6 @@ import { Text, TextInput, View } from 'react-native';
 import { Redirect } from 'expo-router';
 import { AppButton, Body, Card, Screen, StatusBadge } from '../components/ui';
 import { useAccount } from '../hooks/AccountProvider';
-import { historyStore } from '../hooks/IdentificationProvider';
 import { useI18n } from '../hooks/useI18n';
 import type { HistoryEntry } from '../services/historyStore';
 import { radius, spacing, usePalette } from '../theme/colors';
@@ -11,6 +10,7 @@ import { radius, spacing, usePalette } from '../theme/colors';
 function Entry({ entry, userId, onChange }: { entry: HistoryEntry; userId: string; onChange: (e: HistoryEntry[]) => void }) {
   const { t, l, locale } = useI18n();
   const c = usePalette();
+  const { historyStore } = useAccount();
   const [note, setNote] = useState(entry.note ?? '');
   const date = new Date(entry.finishedAt).toLocaleString(locale === 'en' ? 'en-GB' : 'it-IT', { dateStyle: 'medium', timeStyle: 'short' });
   return (
@@ -50,9 +50,11 @@ export default function HistoryScreen() {
   const [entries, setEntries] = useState<HistoryEntry[] | null>(null);
   const userId = a.user?.id;
 
+  const { historyStore } = a;
   const load = useCallback(async () => {
-    if (userId) setEntries(await historyStore.list(userId));
-  }, [userId]);
+    // Online history needs a connection: show an empty list rather than an error.
+    if (userId) setEntries(await historyStore.list(userId).catch(() => []));
+  }, [userId, historyStore]);
   useEffect(() => {
     load();
   }, [load]);

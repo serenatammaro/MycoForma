@@ -30,21 +30,9 @@
         "EXPO_PUBLIC_APP_ENV": "production",
         "EXPO_PUBLIC_STORE_BUILD": "1"
       }
-    },
-    "store-test": {
-      "distribution": "store",
-      "autoIncrement": true,
-      "android": {
-        "buildType": "app-bundle"
-      },
-      "env": {
-        "EXPO_PUBLIC_APP_ENV": "preview",
-        "EXPO_PUBLIC_STORE_BUILD": "1"
-      }
     }
   },
   "submit": {
-    "store-test": {},
     "production": {}
   }
 }
