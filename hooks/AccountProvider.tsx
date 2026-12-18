@@ -12,6 +12,7 @@ import {
 import { currentPlanId, entitlementsFor } from '../services/plans';
 import { deviceStorage } from '../services/storage';
 import { createHistoryStore, type HistoryStore } from '../services/historyStore';
+import { createContentService, type ContentService } from '../services/contentService';
 import {
   createRemoteHistoryStore,
   createSupabase,
@@ -35,6 +36,7 @@ const authProvider: AuthProvider = supabase
   : createLocalAuthProvider(deviceStorage, (s) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, s));
 const historyStore: HistoryStore = supabase ? createRemoteHistoryStore(supabase) : createHistoryStore(deviceStorage);
 const adminService: AdminService | null = supabase ? createSupabaseAdminService(supabase) : null;
+const contentService: ContentService | null = supabase ? createContentService(supabase) : null;
 const subscriptionProvider: SubscriptionProvider = createSimulatedSubscriptionProvider(deviceStorage);
 
 // Supabase advises refreshing the session only while the app is in the foreground.
@@ -58,6 +60,8 @@ interface AccountContextValue {
   historyStore: HistoryStore;
   /** Role management, for admins of online accounts. */
   admin: AdminService | null;
+  /** Online texts and photos written by reviewers (null without online accounts). */
+  content: ContentService | null;
   /** Reloads the account, e.g. to pick up a role assigned by an admin. */
   refresh(): Promise<void>;
   signIn(email: string, password: string): Promise<void>;
@@ -115,6 +119,7 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
       isDevProvider: authProvider.name === 'local-dev',
       historyStore,
       admin: adminService,
+      content: contentService,
       refresh,
       async signIn(email, password) {
         const u = await authProvider.signIn({ email, password });

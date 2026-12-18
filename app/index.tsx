@@ -1,23 +1,22 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { AppButton, Body, Card, DisclaimerCard, Gap, Heading, StatusBadge, Screen, Title } from '../components/ui';
 import { useIdentification } from '../hooks/IdentificationProvider';
 import { useAccount } from '../hooks/AccountProvider';
 import { useI18n } from '../hooks/useI18n';
+import { EditModeCard } from '../components/EditTools';
 import { radius, spacing, usePalette } from '../theme/colors';
 
-function LogoPlaceholder() {
-  const c = usePalette();
+/** The app icon (mushroom on forest green), same as on the phone's home screen. */
+function Logo() {
   return (
-    <View
+    <Image
+      source={require('../assets/icon.png')}
+      accessibilityRole="image"
       accessibilityLabel="Logo MycoForma"
-      style={{ width: 88, height: 88, borderRadius: 44, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' }}
-    >
-      <Text style={{ fontSize: 44, color: c.onPrimary }} accessibilityElementsHidden>
-        M
-      </Text>
-    </View>
+      style={{ width: 96, height: 96, borderRadius: 22, alignSelf: 'center' }}
+    />
   );
 }
 
@@ -30,11 +29,12 @@ export default function Home() {
   return (
     <Screen>
       <Gap />
-      <LogoPlaceholder />
+      <Logo />
       <Title style={{ textAlign: 'center' }}>{t.appName}</Title>
       <Text style={{ textAlign: 'center', color: c.primary, fontSize: 18, fontStyle: 'italic' }}>{t.tagline}</Text>
       <Gap size={spacing.sm} />
       <Body>{t.homeIntro}</Body>
+      <EditModeCard />
 
       {id.hasResumable ? <AppButton label={t.resume} hint={id.dataset ? l(id.dataset.title) : undefined} onPress={() => router.push('/identify')} /> : null}
 

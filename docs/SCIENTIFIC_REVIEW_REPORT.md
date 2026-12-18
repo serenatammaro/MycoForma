@@ -111,5 +111,5 @@ omogeneo/eterogeneo, lamelle ceracee, cortina, mitra, gleba/peridio.
 - [ ] Interpretation choices in §2 confirmed or changed.
 - [ ] Every node, group, glossary entry and image set to `validated`.
 - [ ] `review` record filled in by a qualified mycologist.
-- [ ] Source fully cited (title, author, publisher, year) and reuse rights verified (`rightsVerified: true`).
+- [ ] Source fully cited and reuse rights verified (`rightsVerified: true`). Source: AA. VV., *Primi passi in micologia*, Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53, pp. 34–35 (year to be added). Authorisation to reproduce must be requested from the Gruppo Micologico G. Bresadola (bresadola@muse.it) **before any public release**; the in-app publication requires the admin to confirm it.
 - [ ] Dataset moved to `data/validated/` and `npm run validate-data` passes.

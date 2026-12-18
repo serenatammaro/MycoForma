@@ -31,6 +31,7 @@ export const PRIVACY_POLICY: Record<Locale, { title: string; updated: string; se
           'Email e password per accedere. La password è gestita dal servizio di autenticazione in forma cifrata: nessuno può leggerla.',
           'Il nome che scegli e il ruolo (utente, micologo o admin). Il ruolo lo assegna un amministratore e decide se vedi le chiavi in bozza.',
           'Lo storico dei riconoscimenti conclusi: caratteri osservati, gruppi compatibili, data e le note che aggiungi.',
+          "Solo per micologi e admin: le modifiche ai testi e le foto che caricano, con il nome dell'autore indicato nella didascalia. Ogni modifica è registrata con chi l'ha fatta e quando.",
         ],
       },
       {
@@ -85,6 +86,7 @@ export const PRIVACY_POLICY: Record<Locale, { title: string; updated: string; se
           'Email and password to sign in. The password is handled by the sign-in service in hashed form: nobody can read it.',
           'The name you choose and your role (user, mycologist or admin). An administrator assigns the role, which decides whether you see the draft keys.',
           'The history of finished identifications: observed features, compatible groups, date and the notes you add.',
+          'Mycologists and admins only: the text changes and photos they upload, with the author named in the caption. Each change is logged with who made it and when.',
         ],
       },
       {

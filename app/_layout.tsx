@@ -4,6 +4,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AccountProvider } from '../hooks/AccountProvider';
+import { ContentProvider } from '../hooks/ContentProvider';
 import { IdentificationProvider } from '../hooks/IdentificationProvider';
 import { LocaleProvider, useI18n } from '../hooks/useI18n';
 import { LanguageSwitch } from '../components/LanguageSwitch';
@@ -57,6 +58,7 @@ function AppShell() {
   return (
     <SafeAreaProvider>
       <AccountProvider>
+        <ContentProvider>
         <IdentificationProvider>
           <StatusBar style="auto" />
           <Stack
@@ -83,6 +85,7 @@ function AppShell() {
           </Stack>
           <DisclaimerGate />
         </IdentificationProvider>
+        </ContentProvider>
       </AccountProvider>
     </SafeAreaProvider>
   );

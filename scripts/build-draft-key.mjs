@@ -337,15 +337,15 @@ const key = {
   schemaVersion: 1,
   id: 'diagrammi-p34-35',
   version: '0.1.0-draft',
-  title: T('Chiave dai diagrammi p. 34–35 (BOZZA, non validata)'),
+  title: T('Da “Primi passi in micologia” – AA. VV., Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53 – pp. 34–35'),
   description: T(
     'Trascrizione in bozza dei diagrammi "Funghi a lamelle" (p. 34) e "Funghi epigei senza lamelle" (p. 35). Le frasi delle domande sono state scritte per l\'app; etichette e nomi seguono il diagramma. Non usare per riconoscimenti reali.',
   ),
   status: 'draft',
   root: 'radice-lamelle',
   sources: [
-    { document: P34 + ' (pubblicazione di provenienza da indicare: titolo, autore, editore, anno)', page: 34, note: 'Pagina 34/77 del documento fornito' },
-    { document: P35 + ' (pubblicazione di provenienza da indicare: titolo, autore, editore, anno)', page: 35, note: 'Pagina 35/77 del documento fornito' },
+    { document: 'AA. VV., Primi passi in micologia, Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53. ' + P34, page: 34, note: 'Anno di pubblicazione da indicare' },
+    { document: 'AA. VV., Primi passi in micologia, Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53. ' + P35, page: 35, note: 'Anno di pubblicazione da indicare' },
   ],
   nodes,
   groups: [...groups.values()],

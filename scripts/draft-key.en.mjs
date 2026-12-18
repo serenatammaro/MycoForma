@@ -3,7 +3,7 @@
 // Taxon names and the annotations printed next to them are NOT translated:
 // they are kept exactly as printed in the source.
 export const EN = {
-  'Chiave dai diagrammi p. 34–35 (BOZZA, non validata)': 'Key from diagrams p. 34–35 (DRAFT, not validated)',
+  'Da “Primi passi in micologia” – AA. VV., Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53 – pp. 34–35': 'From “Primi passi in micologia” – AA. VV., Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53 – pp. 34–35',
   'Trascrizione in bozza dei diagrammi "Funghi a lamelle" (p. 34) e "Funghi epigei senza lamelle" (p. 35). Le frasi delle domande sono state scritte per l\'app; etichette e nomi seguono il diagramma. Non usare per riconoscimenti reali.':
     'Draft transcription of the diagrams "Funghi a lamelle" (gilled fungi, p. 34) and "Funghi epigei senza lamelle" (epigeous fungi without gills, p. 35). The question sentences were written for the app; labels and names follow the diagram. Do not use for real identifications.',
   'Il fungo presenta lamelle?': 'Does the mushroom have gills?',

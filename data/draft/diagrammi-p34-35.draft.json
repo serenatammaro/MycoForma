@@ -3,8 +3,8 @@
   "id": "diagrammi-p34-35",
   "version": "0.1.0-draft",
   "title": {
-    "it": "Chiave dai diagrammi p. 34–35 (BOZZA, non validata)",
-    "en": "Key from diagrams p. 34–35 (DRAFT, not validated)"
+    "it": "Da “Primi passi in micologia” – AA. VV., Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53 – pp. 34–35",
+    "en": "From “Primi passi in micologia” – AA. VV., Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53 – pp. 34–35"
   },
   "description": {
     "it": "Trascrizione in bozza dei diagrammi \"Funghi a lamelle\" (p. 34) e \"Funghi epigei senza lamelle\" (p. 35). Le frasi delle domande sono state scritte per l'app; etichette e nomi seguono il diagramma. Non usare per riconoscimenti reali.",
@@ -14,14 +14,14 @@
   "root": "radice-lamelle",
   "sources": [
     {
-      "document": "Diagramma \"Funghi a lamelle\" (pubblicazione di provenienza da indicare: titolo, autore, editore, anno)",
+      "document": "AA. VV., Primi passi in micologia, Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53. Diagramma \"Funghi a lamelle\"",
       "page": 34,
-      "note": "Pagina 34/77 del documento fornito"
+      "note": "Anno di pubblicazione da indicare"
     },
     {
-      "document": "Diagramma \"Funghi epigei senza lamelle\" (pubblicazione di provenienza da indicare: titolo, autore, editore, anno)",
+      "document": "AA. VV., Primi passi in micologia, Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53. Diagramma \"Funghi epigei senza lamelle\"",
       "page": 35,
-      "note": "Pagina 35/77 del documento fornito"
+      "note": "Anno di pubblicazione da indicare"
     }
   ],
   "nodes": [

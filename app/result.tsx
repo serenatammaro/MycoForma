@@ -4,6 +4,7 @@ import { Redirect, router } from 'expo-router';
 import { AppButton, Body, Card, DisclaimerCard, Heading, Screen, StatusBadge, Title } from '../components/ui';
 import { AnswerSummary } from '../components/AnswerSummary';
 import { OptionalImages } from '../components/OptionalImages';
+import { AddPhoto, EditTexts } from '../components/EditTools';
 import { useIdentification } from '../hooks/IdentificationProvider';
 import { useAccount } from '../hooks/AccountProvider';
 import { useI18n } from '../hooks/useI18n';
@@ -12,9 +13,10 @@ import type { GroupAnnotation, ResultNode, TaxonGroup } from '../types/key';
 import { spacing, usePalette } from '../theme/colors';
 
 function GroupCard({ group, annotation }: { group: TaxonGroup; annotation?: GroupAnnotation }) {
-  const { l } = useI18n();
+  const { t, l } = useI18n();
   const id = useIdentification();
   const c = usePalette();
+  const dsId = id.dataset?.id ?? '';
   return (
     <Card style={{ gap: spacing.xs }}>
       <Text style={{ color: c.text, fontSize: 22, fontWeight: '700', fontStyle: group.rank === 'genus' || group.rank === 'species' ? 'italic' : 'normal' }}>
@@ -23,6 +25,17 @@ function GroupCard({ group, annotation }: { group: TaxonGroup; annotation?: Grou
       {group.description ? <Body muted>{l(group.description)}</Body> : null}
       <OptionalImages ids={group.images} catalogue={id.dataset?.images} />
       <StatusBadge status={group.status} />
+      <EditTexts
+        datasetId={dsId}
+        targetKind="group"
+        targetId={group.id}
+        title={group.name}
+        fields={[
+          { field: 'name', label: t.fieldName, value: group.name },
+          { field: 'description', label: t.fieldDescription, value: group.description, multiline: true },
+        ]}
+      />
+      <AddPhoto datasetId={dsId} targetKind="group" targetId={group.id} />
     </Card>
   );
 }
@@ -68,6 +81,15 @@ export default function Result() {
             <GroupCard key={g.id} group={g} annotation={pos.kind === 'result' ? pos.node.annotations?.[g.id] : undefined} />
           ))}
           {pos.kind === 'result' && pos.node.note ? <Body muted>{l(pos.node.note)}</Body> : null}
+          {pos.kind === 'result' ? (
+            <EditTexts
+              datasetId={ds.id}
+              targetKind="result"
+              targetId={pos.node.id}
+              title={t.fieldNote}
+              fields={[{ field: 'note', label: t.fieldNote, value: pos.node.note, multiline: true }]}
+            />
+          ) : null}
         </View>
       )}
 

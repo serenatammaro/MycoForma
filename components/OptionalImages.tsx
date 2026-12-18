@@ -3,14 +3,16 @@ import { Image, Text, View } from 'react-native';
 import type { ImageMetadata } from '../types/key';
 import { IMAGE_ASSETS } from '../services/imageAssets';
 import { useI18n } from '../hooks/useI18n';
+import { useContentMaybe } from '../hooks/ContentProvider';
+import { EditChip } from './EditTools';
 import { radius, spacing, usePalette } from '../theme/colors';
 
 export interface ResolvedImage {
   meta: ImageMetadata;
-  source: number;
+  source: number | { uri: string };
 }
 
-/** Resolves image ids to bundled assets, silently dropping anything missing. */
+/** Resolves image ids to bundled assets or online photos, silently dropping anything missing. */
 export function resolveImages(
   ids: string[] | undefined,
   catalogue: ImageMetadata[] | undefined,
@@ -19,7 +21,7 @@ export function resolveImages(
   if (!ids?.length || !catalogue?.length) return [];
   return ids.flatMap((id) => {
     const meta = catalogue.find((m) => m.id === id);
-    const source = meta ? assets[meta.asset] : undefined;
+    const source = meta?.uri ? { uri: meta.uri } : meta ? assets[meta.asset] : undefined;
     return meta && source != null ? [{ meta, source }] : [];
   });
 }
@@ -37,8 +39,9 @@ export function OptionalImages({
   catalogue?: ImageMetadata[];
   assets?: Record<string, number>;
 }) {
-  const { l } = useI18n();
+  const { t, l } = useI18n();
   const c = usePalette();
+  const content = useContentMaybe();
   const images = resolveImages(ids, catalogue, assets);
   if (images.length === 0) return null;
   return (
@@ -55,6 +58,9 @@ export function OptionalImages({
             <Text style={{ color: c.textMuted, fontSize: 13, marginTop: 4 }}>
               {[l(meta.caption), meta.author && `© ${meta.copyrightOwner ?? meta.author}`, meta.licence].filter(Boolean).join(' · ')}
             </Text>
+          ) : null}
+          {content?.editing && content.isOnlinePhoto(meta.id) ? (
+            <EditChip label={t.removePhoto} onPress={() => content.removePhoto(meta.id)} />
           ) : null}
         </View>
       ))}

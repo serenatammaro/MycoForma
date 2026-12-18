@@ -1,16 +1,17 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { GLOSSARY } from '../services/datasets';
+import { useContent } from '../hooks/ContentProvider';
 import { useI18n } from '../hooks/useI18n';
 import { radius, spacing, usePalette } from '../theme/colors';
 
 /** Chips linking to glossary entries. Renders nothing if no ids resolve. */
 export function GlossaryLinks({ ids }: { ids?: string[] }) {
   const { t, l } = useI18n();
+  const { glossary } = useContent();
   const c = usePalette();
   const entries = [...new Set(ids ?? [])]
-    .map((id) => GLOSSARY.entries.find((e) => e.id === id))
+    .map((id) => glossary.entries.find((e) => e.id === id))
     .filter((e): e is NonNullable<typeof e> => !!e);
   if (!entries.length) return null;
   return (

@@ -1,7 +1,7 @@
 # MycoForma sugli store: test con micologi e partecipanti
 
 Obiettivo: far provare l'app a micologi e altri partecipanti prima dell'uscita
-pubblica. Solo i micologi vedono la chiave dei diagrammi p. 34–35, ancora in bozza.
+pubblica. Solo i micologi vedono la chiave tratta da “Primi passi in micologia” (AA. VV., Gruppo Micologico G. Bresadola, Trento, nuova serie 51–53, pp. 34–35), ancora in bozza.
 
 ## Una sola app, contenuti diversi per ruolo
 
@@ -43,6 +43,32 @@ Su iOS, se il terminale chiede l'Apple ID, lo scrivi tu (avvia il comando con
    si registra deve aprire il link nella mail prima di accedere. Il servizio email
    gratuito di Supabase manda poche email all'ora: per molti tester conviene un
    SMTP proprio (come per MambApp) o disattivare la conferma durante i test.
+
+## Modifiche dei micologi (testi e foto)
+
+Esegui anche `supabase/migrations/002_content_edits_photos.sql` nel SQL Editor.
+
+- Un Micologo o Admin, in home, preme **Attiva modifica**. Su ogni domanda,
+  risposta, gruppo finale e voce del glossario compaiono **✎ Modifica testi**
+  (italiano e inglese) e **＋ Foto dalla galleria / Scatta foto**.
+- Foto: dei caratteri (lamelle, tubuli, anello, volva…) su domande, risposte e
+  glossario; dei funghi interi sui gruppi finali. Per ogni foto servono autore,
+  licenza e la conferma di averne i diritti. Le foto sono ridotte a 1600 px.
+- Le modifiche si vedono subito da micologi e admin; ogni modifica è registrata
+  (chi, quando, testo prima e dopo) nella tabella `content_edit_log`.
+- Il percorso della chiave (quale risposta porta a quale domanda) non si cambia
+  dall'app: va chiesto e si aggiorna in una nuova versione.
+
+## Pubblicazione e autorizzazione
+
+Il pubblico vede la chiave solo quando un admin, in Account → Gestione utenti →
+Pubblicazione delle chiavi, preme **Valida e pubblica**. Il server lo accetta solo
+se l'admin conferma di avere l'**autorizzazione scritta del titolare dei diritti**
+e ne indica il riferimento.
+
+Per la chiave tratta da *Primi passi in micologia* (AA. VV., Gruppo Micologico
+G. Bresadola, Trento, nuova serie 51–53, pp. 34–35) l'autorizzazione va chiesta
+al Gruppo Micologico G. Bresadola: bresadola@muse.it.
 
 ## Google Play: test interno (il più veloce)
 
@@ -87,7 +113,7 @@ l'indirizzo dell'informativa sulla privacy e un **account di prova** per il
 revisore (dagli il ruolo Micologo).
 
 **Testo suggerito per "Cosa testare":**
-> Versione di prova. I micologi, dopo che l'admin ha assegnato loro il ruolo, vedono la chiave "Diagrammi p. 34–35 (BOZZA)":
+> Versione di prova. I micologi, dopo che l'admin ha assegnato loro il ruolo, vedono la chiave da “Primi passi in micologia”, pp. 34–35 (BOZZA):
 > controllate domande, risposte, glossario e gruppi finali. Segnalate errori e
 > proposte indicando la domanda e la risposta scelta. Non è una versione per il
 > pubblico e non dà indicazioni sulla commestibilità.

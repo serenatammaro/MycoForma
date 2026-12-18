@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import { Redirect } from 'expo-router';
-import { Body, Card, Screen } from '../components/ui';
+import { Body, Card, Heading, Screen } from '../components/ui';
+import { PublishPanel } from '../components/PublishPanel';
 import { useAccount } from '../hooks/AccountProvider';
 import { useI18n } from '../hooks/useI18n';
 import { ROLES, isAdmin } from '../services/roles';
@@ -51,6 +52,8 @@ export default function AdminScreen() {
 
   return (
     <Screen>
+      <PublishPanel />
+      <Heading>{t.adminTitle}</Heading>
       <Body muted>{t.adminIntro}</Body>
       <TextInput
         accessibilityLabel={t.adminSearch}

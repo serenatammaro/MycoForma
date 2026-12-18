@@ -2,11 +2,11 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import type { IdentificationKey } from '../types/key';
 import type { IdentificationSession } from '../types/session';
 import * as engine from '../engine';
-import { getAvailableDatasets } from '../services/datasets';
 import { createSessionStore } from '../services/sessionStore';
 import { buildHistoryEntry } from '../services/historyStore';
 import { deviceStorage } from '../services/storage';
 import { useAccount } from './AccountProvider';
+import { useContent } from './ContentProvider';
 
 const sessionStore = createSessionStore(deviceStorage);
 
@@ -33,25 +33,28 @@ const Ctx = createContext<IdentificationContextValue | null>(null);
 
 export function IdentificationProvider({ children }: { children: React.ReactNode }) {
   const { user, entitlements, historyStore, ready: accountReady } = useAccount();
-  // Draft keys only for reviewers (role assigned by an admin), see services/datasets.ts.
-  const role = user?.role ?? null;
-  const datasets = useMemo(() => getAvailableDatasets(role), [role]);
+  // Keys this user may open (drafts only for reviewers), with reviewers' texts and photos.
+  const { datasets } = useContent();
   const [ready, setReady] = useState(false);
-  const [dataset, setDataset] = useState<IdentificationKey | null>(null);
+  // Keep the id, not the object: edited texts and new photos show up at once.
+  const [datasetId, setDatasetId] = useState<string | null>(null);
+  const dataset: IdentificationKey | null = useMemo(() => datasets.find((d) => d.id === datasetId) ?? null, [datasets, datasetId]);
+  const restored = useRef(false);
   const [session, setSession] = useState<IdentificationSession | null>(null);
   const [savedToHistory, setSavedToHistory] = useState(false);
   const savedFor = useRef<string | null>(null);
 
   // Resume the stored session, if it still matches an available dataset version.
   useEffect(() => {
-    if (!accountReady) return;
+    if (!accountReady || restored.current) return;
+    restored.current = true;
     (async () => {
       const raw = await sessionStore.loadRaw();
       const ds = raw ? datasets.find((d) => d.id === raw.datasetId) : undefined;
       if (ds) {
         const s = await sessionStore.load(ds);
         if (s) {
-          setDataset(ds);
+          setDatasetId(ds.id);
           setSession(s);
         }
       } else if (raw) {
@@ -108,7 +111,7 @@ export function IdentificationProvider({ children }: { children: React.ReactNode
       start(datasetId) {
         const ds = datasets.find((d) => d.id === datasetId);
         if (!ds) return;
-        setDataset(ds);
+        setDatasetId(ds.id);
         update(engine.createSession(ds));
       },
       answer(optionId) {

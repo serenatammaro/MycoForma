@@ -26,15 +26,19 @@ export const ALL_DATASETS: IdentificationKey[] = [
 
 export const GLOSSARY = glossaryData as Glossary;
 
+/**
+ * @param published keys an admin marked as validated in the app (shown to everyone).
+ */
 export function availableDatasets(
   datasets: IdentificationKey[],
   env: AppEnv,
   role?: UserRole | null,
+  published: readonly string[] = [],
 ): IdentificationKey[] {
   if (env !== 'production' || canSeeDrafts(role)) return datasets;
-  return datasets.filter(isProductionReady);
+  return datasets.filter((d) => published.includes(d.id) || isProductionReady(d));
 }
 
-export function getAvailableDatasets(role?: UserRole | null): IdentificationKey[] {
-  return availableDatasets(ALL_DATASETS, APP_ENV, role);
+export function getAvailableDatasets(role?: UserRole | null, published: readonly string[] = []): IdentificationKey[] {
+  return availableDatasets(ALL_DATASETS, APP_ENV, role, published);
 }

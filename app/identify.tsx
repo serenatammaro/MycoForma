@@ -4,10 +4,11 @@ import { Redirect, router } from 'expo-router';
 import { AppButton, Body, Card, Gap, Screen, StatusBadge } from '../components/ui';
 import { GlossaryLinks } from '../components/GlossaryLinks';
 import { OptionalImages } from '../components/OptionalImages';
+import { AddPhoto, EditTexts } from '../components/EditTools';
 import { AnswerSummary } from '../components/AnswerSummary';
 import { useIdentification } from '../hooks/IdentificationProvider';
 import { useI18n } from '../hooks/useI18n';
-import { summarize } from '../engine';
+import { optionTargetId, summarize } from '../engine';
 import { font, spacing, usePalette } from '../theme/colors';
 
 export default function Identify() {
@@ -46,6 +47,18 @@ export default function Identify() {
       {q.help ? <Body muted>{l(q.help)}</Body> : null}
 
       <OptionalImages ids={q.images} catalogue={id.dataset.images} />
+      <EditTexts
+        datasetId={id.dataset.id}
+        targetKind="question"
+        targetId={q.id}
+        title={t.fieldQuestion}
+        fields={[
+          { field: 'question', label: t.fieldQuestion, value: q.question, multiline: true },
+          { field: 'help', label: t.fieldHelp, value: q.help, multiline: true },
+          { field: 'howToObserve', label: t.fieldHowToObserve, value: q.howToObserve, multiline: true },
+        ]}
+      />
+      <AddPhoto datasetId={id.dataset.id} targetKind="question" targetId={q.id} />
 
       <Gap size={spacing.sm} />
       {askingUnknown ? (
@@ -67,6 +80,18 @@ export default function Identify() {
             <View key={o.id} style={{ gap: spacing.xs }}>
               <AppButton label={l(o.label)} hint={o.description ? l(o.description) : undefined} onPress={() => id.answer(o.id)} />
               <OptionalImages ids={o.images} catalogue={id.dataset!.images} />
+              <EditTexts
+                datasetId={id.dataset!.id}
+                targetKind="option"
+                targetId={optionTargetId(q.id, o.id)}
+                title={t.editAnswer(l(o.label))}
+                fields={[
+                  { field: 'label', label: t.fieldLabel, value: o.label },
+                  { field: 'characteristic', label: t.fieldCharacteristic, value: o.characteristic },
+                  { field: 'description', label: t.fieldDescription, value: o.description, multiline: true },
+                ]}
+              />
+              <AddPhoto datasetId={id.dataset!.id} targetKind="option" targetId={optionTargetId(q.id, o.id)} />
             </View>
           ))}
           <AppButton variant="secondary" label={t.dontKnow} onPress={() => setAskingUnknown(true)} />

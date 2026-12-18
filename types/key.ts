@@ -105,8 +105,10 @@ export interface TaxonGroup {
 
 export interface ImageMetadata {
   id: string;
-  /** Key into the local asset registry (services/imageAssets.ts). */
+  /** Key into the local asset registry (services/imageAssets.ts). Empty for online photos. */
   asset: string;
+  /** Address of a photo added online by a reviewer (used instead of `asset`). */
+  uri?: string;
   caption?: LocalizedText;
   alt: LocalizedText;
   author?: string;
@@ -157,4 +159,5 @@ export interface Glossary {
   version: string;
   status: ValidationStatus;
   entries: GlossaryEntry[];
+  images?: ImageMetadata[];
 }

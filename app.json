@@ -53,6 +53,14 @@
             "backgroundColor": "#141A15"
           }
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "MycoForma usa le tue foto solo se sei un micologo e scegli di aggiungere una foto a un carattere o a un fungo.",
+          "cameraPermission": "MycoForma usa la fotocamera solo se sei un micologo e scegli di scattare una foto da aggiungere alla chiave.",
+          "microphonePermission": false
+        }
       ]
     ],
     "description": "Guided observation of mushroom macroscopic features (educational tool, IT/EN).",
