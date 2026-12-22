@@ -1,5 +1,7 @@
 # MycoForma
 
+> **Portfolio** — An offline-first educational app (Android, iOS, web) that teaches beginners to observe mushrooms through an interactive identification key, one question at a time. Built with Expo, React Native and TypeScript around a pure, fully tested decision-tree engine, with bilingual UI (IT/EN) and content gating so unvalidated data never reaches production builds.
+
 > *Don't just identify. Learn to observe.* — *Non limitarti a riconoscere. Impara a osservare.*
 
 MycoForma is an educational, offline-first app (Android, iOS, web) that guides
