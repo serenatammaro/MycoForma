@@ -17,7 +17,9 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_APP_ENV": "preview"
+        "EXPO_PUBLIC_APP_ENV": "preview",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://ziqdwvssteybsxrbuzls.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_7K5j13l1Co9nSCEEgcLQ-Q_snI1J4DC"
       }
     },
     "production": {
@@ -28,7 +30,9 @@
       },
       "env": {
         "EXPO_PUBLIC_APP_ENV": "production",
-        "EXPO_PUBLIC_STORE_BUILD": "1"
+        "EXPO_PUBLIC_STORE_BUILD": "1",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://ziqdwvssteybsxrbuzls.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_7K5j13l1Co9nSCEEgcLQ-Q_snI1J4DC"
       }
     }
   },
