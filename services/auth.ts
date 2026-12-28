@@ -25,6 +25,8 @@ export class AuthError extends Error {
       | 'NETWORK'
       | 'RATE_LIMIT'
       | 'NOT_ALLOWED'
+      | 'INVALID_CODE'
+      | 'SAME_PASSWORD'
       | 'UNKNOWN',
     message: string,
   ) {
@@ -41,6 +43,30 @@ export interface AuthProvider {
   signOut(): Promise<void>;
   /** Deletes the signed-in account and signs out. */
   deleteAccount(): Promise<void>;
+  /**
+   * Email codes (online accounts only). Every email the server sends carries a
+   * one-time code typed into the app, so nothing depends on links opening the app.
+   */
+  emailCodes?: EmailCodeActions;
+}
+
+export interface EmailCodeActions {
+  /** Confirms a new account with the code from the sign-up email; signs in. */
+  verifySignUp(email: string, code: string): Promise<UserAccount>;
+  resendSignUp(email: string): Promise<void>;
+  /** Sends a password-recovery code. */
+  requestPasswordReset(email: string): Promise<void>;
+  /** Checks the recovery code, sets the new password and signs in. */
+  resetPassword(email: string, code: string, newPassword: string): Promise<UserAccount>;
+  /** Changes the password of the signed-in account. */
+  changePassword(newPassword: string): Promise<void>;
+  /** Sends codes to the new address (and to the current one, for safety). */
+  requestEmailChange(newEmail: string): Promise<void>;
+  /**
+   * Confirms the change. `currentCode` is the code sent to the current address,
+   * needed when the server asks for both.
+   */
+  confirmEmailChange(input: { currentEmail: string; newEmail: string; newCode: string; currentCode?: string }): Promise<UserAccount>;
 }
 
 /** Accounts are offered only where a provider is allowed for the environment. */

@@ -3,7 +3,7 @@ import { AppState, Platform } from 'react-native';
 import * as Crypto from 'expo-crypto';
 import type { Entitlement, PlanId, SubscriptionState, UserAccount } from '../types/account';
 import { APP_ENV, STORE_BUILD } from '../services/appEnv';
-import { accountsEnabled, createLocalAuthProvider, type AuthProvider } from '../services/auth';
+import { AuthError, accountsEnabled, createLocalAuthProvider, type AuthProvider } from '../services/auth';
 import {
   createSimulatedSubscriptionProvider,
   purchasesEnabled,
@@ -69,9 +69,23 @@ interface AccountContextValue {
   signOut(): Promise<void>;
   /** Deletes the account, its history and its (simulated) subscription. */
   deleteAccount(): Promise<void>;
+  /** True with online accounts: confirmation, recovery and email change by email code. */
+  hasEmailCodes: boolean;
+  verifySignUp(email: string, code: string): Promise<void>;
+  resendSignUp(email: string): Promise<void>;
+  requestPasswordReset(email: string): Promise<void>;
+  resetPassword(email: string, code: string, newPassword: string): Promise<void>;
+  changePassword(newPassword: string): Promise<void>;
+  requestEmailChange(newEmail: string): Promise<void>;
+  confirmEmailChange(newEmail: string, newCode: string, currentCode?: string): Promise<void>;
   purchase(plan: 'plus', period: 'monthly' | 'yearly'): Promise<void>;
   restorePurchases(): Promise<void>;
   cancelSubscription(): Promise<void>;
+}
+
+function codes() {
+  if (!authProvider.emailCodes) throw new AuthError('NOT_ALLOWED', 'Not available with local accounts');
+  return authProvider.emailCodes;
 }
 
 const AccountContext = createContext<AccountContextValue | null>(null);
@@ -144,6 +158,25 @@ export function AccountProvider({ children }: { children: React.ReactNode }) {
         await authProvider.deleteAccount();
         setUser(null);
         setSubscription(null);
+      },
+      hasEmailCodes: !!authProvider.emailCodes,
+      async verifySignUp(email, code) {
+        const u = await codes().verifySignUp(email, code);
+        setUser(u);
+        await loadSubscription(u);
+      },
+      resendSignUp: (email) => codes().resendSignUp(email),
+      requestPasswordReset: (email) => codes().requestPasswordReset(email),
+      async resetPassword(email, code, newPassword) {
+        const u = await codes().resetPassword(email, code, newPassword);
+        setUser(u);
+        await loadSubscription(u);
+      },
+      changePassword: (pw) => codes().changePassword(pw),
+      requestEmailChange: (email) => codes().requestEmailChange(email),
+      async confirmEmailChange(newEmail, newCode, currentCode) {
+        if (!user) return;
+        setUser(await codes().confirmEmailChange({ currentEmail: user.email, newEmail, newCode, currentCode }));
       },
       async purchase(plan, period) {
         if (!user || !canPurchase) return;

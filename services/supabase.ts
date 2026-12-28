@@ -40,6 +40,8 @@ export function toAuthError(error: unknown): AuthError {
   const msg = (error as { message?: string })?.message ?? String(error);
   const code = ((): AuthError['code'] => {
     if (/Invalid login credentials/i.test(msg)) return 'INVALID_CREDENTIALS';
+    if (/expired or is invalid|invalid otp|otp.*expired/i.test(msg)) return 'INVALID_CODE';
+    if (/should be different from the old/i.test(msg)) return 'SAME_PASSWORD';
     if (/Email not confirmed/i.test(msg)) return 'EMAIL_NOT_CONFIRMED';
     if (/already registered|already exists/i.test(msg)) return 'EMAIL_IN_USE';
     if (/Password should be/i.test(msg)) return 'WEAK_PASSWORD';
@@ -114,6 +116,54 @@ export function createSupabaseAuthProvider(client: SupabaseClient): AuthProvider
       const { error } = await client.rpc('delete_my_account');
       if (error) throw toAuthError(error);
       await client.auth.signOut();
+    },
+    emailCodes: {
+      async verifySignUp(email, code) {
+        const { data, error } = await client.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' });
+        if (error) throw toAuthError(error);
+        if (!data.user) throw new AuthError('INVALID_CODE', 'Invalid code');
+        return loadProfile(data.user.id);
+      },
+      async resendSignUp(email) {
+        const { error } = await client.auth.resend({ type: 'signup', email: email.trim() });
+        if (error) throw toAuthError(error);
+      },
+      async requestPasswordReset(email) {
+        if (!isValidEmail(email)) throw new AuthError('INVALID_EMAIL', 'Invalid email');
+        const { error } = await client.auth.resetPasswordForEmail(email.trim());
+        if (error) throw toAuthError(error);
+      },
+      async resetPassword(email, code, newPassword) {
+        if (newPassword.length < MIN_PASSWORD_LENGTH) throw new AuthError('WEAK_PASSWORD', 'Weak password');
+        const { data, error } = await client.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'recovery' });
+        if (error) throw toAuthError(error);
+        if (!data.user) throw new AuthError('INVALID_CODE', 'Invalid code');
+        const { error: e2 } = await client.auth.updateUser({ password: newPassword });
+        if (e2) throw toAuthError(e2);
+        return loadProfile(data.user.id);
+      },
+      async changePassword(newPassword) {
+        if (newPassword.length < MIN_PASSWORD_LENGTH) throw new AuthError('WEAK_PASSWORD', 'Weak password');
+        const { error } = await client.auth.updateUser({ password: newPassword });
+        if (error) throw toAuthError(error);
+      },
+      async requestEmailChange(newEmail) {
+        if (!isValidEmail(newEmail)) throw new AuthError('INVALID_EMAIL', 'Invalid email');
+        const { error } = await client.auth.updateUser({ email: newEmail.trim() });
+        if (error) throw toAuthError(error);
+      },
+      async confirmEmailChange({ currentEmail, newEmail, newCode, currentCode }) {
+        // With "secure email change" the server wants the codes sent to both addresses.
+        if (currentCode?.trim()) {
+          const { error } = await client.auth.verifyOtp({ email: currentEmail, token: currentCode.trim(), type: 'email_change' });
+          if (error) throw toAuthError(error);
+        }
+        const { error } = await client.auth.verifyOtp({ email: newEmail.trim(), token: newCode.trim(), type: 'email_change' });
+        if (error) throw toAuthError(error);
+        const { data } = await client.auth.getUser();
+        if (!data.user) throw new AuthError('UNKNOWN', 'Not signed in');
+        return loadProfile(data.user.id);
+      },
     },
   };
 }
