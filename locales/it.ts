@@ -14,6 +14,7 @@ export const it = {
   glossary: 'Glossario micologico',
   info: 'Informazioni e sicurezza',
   chooseKey: 'Scegli la chiave',
+  startHere: 'Inizia da qui',
   noKeyAvailable:
     'Nessuna chiave di riconoscimento validata è ancora disponibile. I contenuti scientifici sono in revisione da parte di un micologo qualificato.',
   questionNumber: (n: number) => `Domanda ${n}`,

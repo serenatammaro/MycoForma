@@ -21,6 +21,7 @@ export const en: Strings = {
   glossary: 'Mycological glossary',
   info: 'Information and safety',
   chooseKey: 'Choose the key',
+  startHere: 'Start here',
   noKeyAvailable:
     'No validated identification key is available yet. The scientific content is being reviewed by a qualified mycologist.',
   questionNumber: (n: number) => `Question ${n}`,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Image, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { AppButton, Body, Card, DisclaimerCard, Gap, Heading, StatusBadge, Screen, Title } from '../components/ui';
+import { AppButton, Body, DisclaimerCard, Gap, Screen, Title } from '../components/ui';
 import { useIdentification } from '../hooks/IdentificationProvider';
 import { useAccount } from '../hooks/AccountProvider';
 import { useI18n } from '../hooks/useI18n';
@@ -36,31 +36,20 @@ export default function Home() {
       <Body>{t.homeIntro}</Body>
       <EditModeCard />
 
-      {id.hasResumable ? <AppButton label={t.resume} hint={id.dataset ? l(id.dataset.title) : undefined} onPress={() => router.push('/identify')} /> : null}
+      <AppButton
+        label={t.startHere}
+        onPress={() => {
+          // One key: start it straight away. Several (or none): let the user choose.
+          if (id.datasets.length === 1) {
+            id.start(id.datasets[0].id);
+            router.push('/identify');
+          } else {
+            router.push('/keys');
+          }
+        }}
+      />
 
-      {id.datasets.length === 0 ? (
-        <Card tone="alt">
-          <Body>{t.noKeyAvailable}</Body>
-        </Card>
-      ) : (
-        <>
-          {id.datasets.length > 1 ? <Heading>{t.chooseKey}</Heading> : null}
-          {id.datasets.map((ds) => (
-            <View key={ds.id} style={{ gap: spacing.xs }}>
-              <AppButton
-                variant={id.hasResumable ? 'secondary' : 'primary'}
-                label={id.datasets.length > 1 ? `${t.start}: ${l(ds.title)}` : t.start}
-                onPress={() => {
-                  id.start(ds.id);
-                  router.push('/identify');
-                }}
-              />
-              <StatusBadge status={ds.status} />
-            </View>
-          ))}
-        </>
-      )}
-
+      {id.hasResumable ? <AppButton variant="secondary" label={t.resume} hint={id.dataset ? l(id.dataset.title) : undefined} onPress={() => router.push('/identify')} /> : null}
       <AppButton variant="secondary" label={t.glossary} onPress={() => router.push('/glossary')} />
       <AppButton variant="secondary" label={account.user ? t.history : t.account} onPress={() => router.push(account.user ? '/history' : '/account')} />
       <AppButton variant="ghost" label={t.info} onPress={() => router.push('/info')} />

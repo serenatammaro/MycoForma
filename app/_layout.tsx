@@ -71,6 +71,7 @@ function AppShell() {
             }}
           >
             <Stack.Screen name="index" options={{ title: t.appName }} />
+            <Stack.Screen name="keys" options={{ title: t.chooseKey }} />
             <Stack.Screen name="identify" options={{ title: t.start }} />
             <Stack.Screen name="result" options={{ title: t.resultsTitle }} />
             <Stack.Screen name="review" options={{ title: t.reviewTitle }} />
